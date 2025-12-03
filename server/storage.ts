@@ -65,6 +65,9 @@ export class DatabaseStorage implements IStorage {
 
   async createConversation(conversation: InsertConversation): Promise<Conversation> {
     const result = await db.insert(conversations).values(conversation).returning();
+    if (!result || result.length === 0) {
+      throw new Error("Failed to create conversation - no result returned");
+    }
     return result[0];
   }
 
@@ -75,6 +78,9 @@ export class DatabaseStorage implements IStorage {
   // Message methods
   async createMessage(message: InsertMessage): Promise<Message> {
     const result = await db.insert(messages).values(message).returning();
+    if (!result || result.length === 0) {
+      throw new Error("Failed to create message - no result returned");
+    }
     return result[0];
   }
 
@@ -95,6 +101,9 @@ export class DatabaseStorage implements IStorage {
 
   async createPersona(persona: InsertPersonaSettings): Promise<PersonaSettings> {
     const result = await db.insert(personaSettings).values(persona).returning();
+    if (!result || result.length === 0) {
+      throw new Error("Failed to create persona - no result returned");
+    }
     return result[0];
   }
 

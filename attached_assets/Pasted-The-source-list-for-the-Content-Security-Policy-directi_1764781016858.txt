@@ -1,0 +1,4511 @@
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+[NEW] Explain Console errors by using Copilot in Edge: click
+         
+         to explain an error. 
+        Learn more
+        Don't show again
+24523d09df8cad5b.js:2 [Coframe] Replit Enterprise watcher loaded
+The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+Tracking Prevention blocked access to storage for <URL>.
+PersonaChatAI:1  The source list for the Content Security Policy directive 'default-src' contains an invalid source: ''unsafe-dynamic''. It will be ignored.
+PersonaChatAI:1  The Content-Security-Policy directive 'default-src' contains 'report-uri' as a source expression. Did you want to add it as a directive and forget a semicolon?
+PersonaChatAI:1  The source list for Content Security Policy directive 'default-src' contains a source with an invalid path: '/api/4509669501698048/security/?sentry_key=7eb3d90eb4660416caf507087367e67e'. The query component, including the '?', will be ignored.
+24523d09df8cad5b.js:2 
+      /////////////////////
+   ///////////////////////////
+  ////////@@@@@@@//////////////
+  ////////@@@@@@@//////////////
+  ////////@@@@@@@//////////////        Curious and driven?
+  ///////////////@@@@@@@///////        Work with us!
+  ///////////////@@@@@@@///////
+  ///////////////@@@@@@@///////        https://join.replit.com/hack.with.us
+  ////////@@@@@@@//////////////
+  ////////@@@@@@@//////////////
+  ////////@@@@@@#//////////////
+   ///////////////////////////
+      /////////////////////
+      
+24523d09df8cad5b.js:2 Download the Apollo DevTools for a better development experience: https://chrome.google.com/webstore/detail/apollo-client-developer-t/jdkknkkbebbapilgoeccciglkfbmbnfm
+24523d09df8cad5b.js:2 [LaunchDarkly] LaunchDarkly client initialized
+PersonaChatAI:1 Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner.
+ed1e693c96a75807.js:2  Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'ambient-light-sensor'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'battery'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'execution-while-not-rendered'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'execution-while-out-of-viewport'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'layout-animations'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'legacy-image-formats'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'navigation-override'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'oversized-images'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'publickey-credentials'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'speaker-selection'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'unoptimized-images'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'unsized-media'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Unrecognized feature: 'pointer-lock'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Allow attribute will take precedence over 'allowfullscreen'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+ed1e693c96a75807.js:2  Allow attribute will take precedence over 'allowpaymentrequest'.
+z @ ed1e693c96a75807.js:2
+(anonymous) @ ed1e693c96a75807.js:2
+iA @ ed1e693c96a75807.js:2
+iV @ ed1e693c96a75807.js:2
+iU @ ed1e693c96a75807.js:2
+i_ @ ed1e693c96a75807.js:2
+C @ ed1e693c96a75807.js:2
+M @ ed1e693c96a75807.js:2
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Unrecognized feature: 'ambient-light-sensor'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Unrecognized feature: 'battery'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Unrecognized feature: 'execution-while-not-rendered'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Unrecognized feature: 'execution-while-out-of-viewport'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Unrecognized feature: 'layout-animations'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Unrecognized feature: 'legacy-image-formats'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Unrecognized feature: 'navigation-override'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Unrecognized feature: 'oversized-images'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Unrecognized feature: 'publickey-credentials'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Unrecognized feature: 'speaker-selection'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Unrecognized feature: 'unoptimized-images'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Unrecognized feature: 'unsized-media'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Allow attribute will take precedence over 'allowfullscreen'.
+workspace_iframe.html?initialPath=%2F&id=%3Ar2a%3A:32  Allow attribute will take precedence over 'allowpaymentrequest'.
+injected.js:37  TTS error: NotAllowedError: play() failed because the user didn't interact with the document first.
+(anonymous) @ injected.js:37
+speak @ voice.ts:41
+await in speak
+(anonymous) @ chat.tsx:41
+setTimeout
+(anonymous) @ chat.tsx:38
+react_stack_bottom_frame @ react-dom-client.development.js:25989
+runWithFiberInDEV @ react-dom-client.development.js:871
+commitHookEffectListMount @ react-dom-client.development.js:13249
+commitHookPassiveMountEffects @ react-dom-client.development.js:13336
+commitPassiveMountOnFiber @ react-dom-client.development.js:15484
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15718
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15718
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15718
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15519
+flushPassiveEffects @ react-dom-client.development.js:18432
+flushPendingEffects @ react-dom-client.development.js:18358
+flushSpawnedWork @ react-dom-client.development.js:18323
+commitRoot @ react-dom-client.development.js:17955
+commitRootWhenReady @ react-dom-client.development.js:16824
+performWorkOnRoot @ react-dom-client.development.js:16722
+performSyncWorkOnRoot @ react-dom-client.development.js:18972
+flushSyncWorkAcrossRoots_impl @ react-dom-client.development.js:18814
+processRootScheduleInMicrotask @ react-dom-client.development.js:18853
+(anonymous) @ react-dom-client.development.js:18991
+<Chat>
+exports.createElement @ react.development.js:1054
+h_route @ index.js:211
+Route @ index.js:245
+react_stack_bottom_frame @ react-dom-client.development.js:25904
+renderWithHooks @ react-dom-client.development.js:7662
+updateFunctionComponent @ react-dom-client.development.js:10166
+beginWork @ react-dom-client.development.js:11778
+runWithFiberInDEV @ react-dom-client.development.js:871
+performUnitOfWork @ react-dom-client.development.js:17641
+workLoopSync @ react-dom-client.development.js:17469
+renderRootSync @ react-dom-client.development.js:17450
+performWorkOnRoot @ react-dom-client.development.js:16504
+performWorkOnRootViaSchedulerTask @ react-dom-client.development.js:18957
+performWorkUntilDeadline @ scheduler.development.js:45
+<Route>
+exports.jsxDEV @ react-jsx-dev-runtime.development.js:335
+Router @ App.tsx:13
+react_stack_bottom_frame @ react-dom-client.development.js:25904
+renderWithHooks @ react-dom-client.development.js:7662
+updateFunctionComponent @ react-dom-client.development.js:10166
+beginWork @ react-dom-client.development.js:11778
+runWithFiberInDEV @ react-dom-client.development.js:871
+performUnitOfWork @ react-dom-client.development.js:17641
+workLoopSync @ react-dom-client.development.js:17469
+renderRootSync @ react-dom-client.development.js:17450
+performWorkOnRoot @ react-dom-client.development.js:16504
+performWorkOnRootViaSchedulerTask @ react-dom-client.development.js:18957
+performWorkUntilDeadline @ scheduler.development.js:45
+<Router>
+exports.jsxDEV @ react-jsx-dev-runtime.development.js:335
+App @ App.tsx:25
+react_stack_bottom_frame @ react-dom-client.development.js:25904
+renderWithHooks @ react-dom-client.development.js:7662
+updateFunctionComponent @ react-dom-client.development.js:10166
+beginWork @ react-dom-client.development.js:11778
+runWithFiberInDEV @ react-dom-client.development.js:871
+performUnitOfWork @ react-dom-client.development.js:17641
+workLoopSync @ react-dom-client.development.js:17469
+renderRootSync @ react-dom-client.development.js:17450
+performWorkOnRoot @ react-dom-client.development.js:16504
+performWorkOnRootViaSchedulerTask @ react-dom-client.development.js:18957
+performWorkUntilDeadline @ scheduler.development.js:45
+<App>
+exports.jsxDEV @ react-jsx-dev-runtime.development.js:335
+(anonymous) @ main.tsx:5
+injected.js:37  Greeting failed: NotAllowedError: play() failed because the user didn't interact with the document first.
+(anonymous) @ injected.js:37
+(anonymous) @ chat.tsx:52
+setTimeout
+(anonymous) @ chat.tsx:38
+react_stack_bottom_frame @ react-dom-client.development.js:25989
+runWithFiberInDEV @ react-dom-client.development.js:871
+commitHookEffectListMount @ react-dom-client.development.js:13249
+commitHookPassiveMountEffects @ react-dom-client.development.js:13336
+commitPassiveMountOnFiber @ react-dom-client.development.js:15484
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15718
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15718
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15718
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15476
+recursivelyTraversePassiveMountEffects @ react-dom-client.development.js:15439
+commitPassiveMountOnFiber @ react-dom-client.development.js:15519
+flushPassiveEffects @ react-dom-client.development.js:18432
+flushPendingEffects @ react-dom-client.development.js:18358
+flushSpawnedWork @ react-dom-client.development.js:18323
+commitRoot @ react-dom-client.development.js:17955
+commitRootWhenReady @ react-dom-client.development.js:16824
+performWorkOnRoot @ react-dom-client.development.js:16722
+performSyncWorkOnRoot @ react-dom-client.development.js:18972
+flushSyncWorkAcrossRoots_impl @ react-dom-client.development.js:18814
+processRootScheduleInMicrotask @ react-dom-client.development.js:18853
+(anonymous) @ react-dom-client.development.js:18991
+<Chat>
+exports.createElement @ react.development.js:1054
+h_route @ index.js:211
+Route @ index.js:245
+react_stack_bottom_frame @ react-dom-client.development.js:25904
+renderWithHooks @ react-dom-client.development.js:7662
+updateFunctionComponent @ react-dom-client.development.js:10166
+beginWork @ react-dom-client.development.js:11778
+runWithFiberInDEV @ react-dom-client.development.js:871
+performUnitOfWork @ react-dom-client.development.js:17641
+workLoopSync @ react-dom-client.development.js:17469
+renderRootSync @ react-dom-client.development.js:17450
+performWorkOnRoot @ react-dom-client.development.js:16504
+performWorkOnRootViaSchedulerTask @ react-dom-client.development.js:18957
+performWorkUntilDeadline @ scheduler.development.js:45
+<Route>
+exports.jsxDEV @ react-jsx-dev-runtime.development.js:335
+Router @ App.tsx:13
+react_stack_bottom_frame @ react-dom-client.development.js:25904
+renderWithHooks @ react-dom-client.development.js:7662
+updateFunctionComponent @ react-dom-client.development.js:10166
+beginWork @ react-dom-client.development.js:11778
+runWithFiberInDEV @ react-dom-client.development.js:871
+performUnitOfWork @ react-dom-client.development.js:17641
+workLoopSync @ react-dom-client.development.js:17469
+renderRootSync @ react-dom-client.development.js:17450
+performWorkOnRoot @ react-dom-client.development.js:16504
+performWorkOnRootViaSchedulerTask @ react-dom-client.development.js:18957
+performWorkUntilDeadline @ scheduler.development.js:45
+<Router>
+exports.jsxDEV @ react-jsx-dev-runtime.development.js:335
+App @ App.tsx:25
+react_stack_bottom_frame @ react-dom-client.development.js:25904
+renderWithHooks @ react-dom-client.development.js:7662
+updateFunctionComponent @ react-dom-client.development.js:10166
+beginWork @ react-dom-client.development.js:11778
+runWithFiberInDEV @ react-dom-client.development.js:871
+performUnitOfWork @ react-dom-client.development.js:17641
+workLoopSync @ react-dom-client.development.js:17469
+renderRootSync @ react-dom-client.development.js:17450
+performWorkOnRoot @ react-dom-client.development.js:16504
+performWorkOnRootViaSchedulerTask @ react-dom-client.development.js:18957
+performWorkUntilDeadline @ scheduler.development.js:45
+<App>
+exports.jsxDEV @ react-jsx-dev-runtime.development.js:335
+(anonymous) @ main.tsx:5
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:214   POST https://41afe047-9b48-4c63-b551-3d3fb5e05047-00-2kpyxoh6evhhj.picard.replit.dev/api/message 500 (Internal Server Error)
+apply @ injected.js:214
+processMessage @ api.ts:55
+processUserMessage @ store.ts:58
+handleSendMessage @ chat.tsx:148
+(anonymous) @ chat.tsx:127
+recognition.onend @ voice.ts:109
+injected.js:37  Failed to process message: Error: Cannot read properties of undefined (reading 'id')
+    at processMessage (api.ts:63:11)
+    at async processUserMessage (store.ts:58:26)
+    at async handleSendMessage (chat.tsx:148:7)
+(anonymous) @ injected.js:37
+processUserMessage @ store.ts:75
+await in processUserMessage
+handleSendMessage @ chat.tsx:148
+(anonymous) @ chat.tsx:127
+recognition.onend @ voice.ts:109
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+injected.js:37  'oklab(0.766644 0.0580806 0.147014 / 0.5)' is not an animatable color. Use the equivalent color code instead.. For more information and steps for solving, visit https://motion.dev/troubleshooting/color-not-animatable
+(anonymous) @ injected.js:37
+warning @ errors.mjs:8
+asRGBA @ color.mjs:21
+mixColor @ color.mjs:33
+mix @ index.mjs:11
+createMixers @ interpolate.mjs:9
+interpolate @ interpolate.mjs:54
+keyframes @ keyframes.mjs:34
+initAnimation @ JSAnimation.mjs:69
+JSAnimation @ JSAnimation.mjs:49
+onKeyframesResolved @ AsyncMotionValueAnimation.mjs:102
+(anonymous) @ AsyncMotionValueAnimation.mjs:48
+complete @ KeyframesResolver.mjs:132
+(anonymous) @ KeyframesResolver.mjs:48
+measureAllKeyframes @ KeyframesResolver.mjs:48
+triggerCallback @ render-step.mjs:32
+process @ render-step.mjs:71
+processBatch @ batcher.mjs:35
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
+requestAnimationFrame
+processBatch @ batcher.mjs:44
