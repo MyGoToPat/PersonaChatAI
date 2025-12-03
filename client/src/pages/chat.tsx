@@ -18,7 +18,6 @@ export default function Chat() {
   const [inputText, setInputText] = useState("");
   const [interimTranscript, setInterimTranscript] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [hasGreeted, setHasGreeted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   // Load persona on mount
@@ -27,34 +26,6 @@ export default function Chat() {
       loadPersona();
     }
   }, [loadPersona, personaLoaded]);
-
-  // Greet user when persona is loaded
-  useEffect(() => {
-    if (personaLoaded && persona && !hasGreeted) {
-      setHasGreeted(true);
-      const greeting = "Hello! I'm Pat. It's great to meet you. How can I help you today?";
-      
-      // Slight delay for smooth UX
-      setTimeout(async () => {
-        setSpeaking(true);
-        try {
-          await speak(
-            greeting,
-            { 
-              voice: persona.voiceId || 'verse',
-              speed: parseFloat(persona.voiceSpeed || '1.0'),
-              instructions: persona.voiceInstructions
-            },
-            () => {}, // onStart
-            () => setSpeaking(false) // onEnd
-          );
-        } catch (error) {
-          console.error('Greeting failed:', error);
-          setSpeaking(false);
-        }
-      }, 800);
-    }
-  }, [personaLoaded, persona, hasGreeted, setSpeaking]);
 
   // Scroll to bottom when messages update
   useEffect(() => {

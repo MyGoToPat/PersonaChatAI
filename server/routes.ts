@@ -56,11 +56,12 @@ export async function registerRoutes(
       }
 
       // Get conversation history (last 10 messages for context)
-      const history = await storage.getMessagesByConversation(convId);
-      const recentHistory = history.slice(-10).map(msg => ({
+      // Double-guard against Neon returning null
+      const history = (await storage.getMessagesByConversation(convId)) || [];
+      const recentHistory = Array.isArray(history) ? history.slice(-10).map(msg => ({
         role: msg.role,
         content: msg.content
-      }));
+      })) : [];
 
       // Get persona settings
       let persona = await storage.getPersonaByUser(userId);
@@ -76,13 +77,13 @@ export async function registerRoutes(
         });
       }
 
-      // Save user message
+      // Save user message (use empty object for jsonb column to avoid JSON parse errors)
       await storage.createMessage({
         conversationId: convId,
         role: "user",
         content: text,
-        directorOutput: null,
-        ssml: null,
+        directorOutput: {},
+        ssml: "",
       });
 
       // 1. BRAIN: Generate response using OpenAI
