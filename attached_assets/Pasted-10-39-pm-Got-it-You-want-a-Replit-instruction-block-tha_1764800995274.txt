@@ -1,0 +1,360 @@
+10:39 pm
+
+Got it. You want a **Replit instruction block** that:
+
+1. Adds a **Gemini web_search helper** into `server.js`.
+2. Wires **Realtime function calls** so when OpenAI calls `web_search`, your backend uses Gemini for internet, then feeds the result back to Pat.
+
+I’ll write this as a single task you paste into Replit’s AI.
+Replit will edit `server.js` for you.
+
+---
+
+### Prompt for Replit: update `server.js` for Gemini + Realtime tools
+
+Copy-paste this into Replit’s “Explain what to do” box:
+
+````text
+You are editing an existing Node.js backend file called `server.js` that already connects to OpenAI for Pat’s realtime / conversational logic.
+
+Goal:
+1. Keep **OpenAI** as the only LLM for Pat’s intelligence and personality (text + voice).
+2. Add **Gemini** only as a web search helper, used as a tool called `web_search`.
+3. Implement proper **function-call / tool handling** for OpenAI so that when the model asks for `web_search`, the server:
+   - parses the function call
+   - calls Gemini
+   - sends the tool result back to OpenAI
+   - then lets OpenAI respond to the user as Pat.
+
+Use this exact plan:
+
+────────────────────────────────
+1) Imports and setup at the top
+────────────────────────────────
+
+In `server.js`, at the top of the file:
+
+1. Ensure we have access to `fetch`. If this is Node 18+, global `fetch` exists. If not, add:
+
+   ```js
+   import fetch from "node-fetch";
+````
+
+2. Add Gemini SDK or raw HTTP call. To avoid extra deps, use direct HTTP with `fetch`.
+
+   Make sure `server.js` reads environment variables:
+
+   ```js
+   const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+   if (!GEMINI_API_KEY) {
+     console.warn("Warning: GEMINI_API_KEY is not set. web_search tool will fail until you set it.");
+   }
+   ```
+
+   Do not change any existing OpenAI imports. Leave OpenAI exactly as it is.
+
+──────────────────────────────────────────
+2) Add the Gemini web_search helper function
+──────────────────────────────────────────
+
+Still near the top of `server.js`, after the env variables, add this exact helper:
+
+```js
+async function geminiWebSearch(query) {
+  if (!GEMINI_API_KEY) {
+    throw new Error("GEMINI_API_KEY is missing");
+  }
+
+  const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + GEMINI_API_KEY;
+
+  const body = {
+    contents: [
+      {
+        role: "user",
+        parts: [
+          {
+            text:
+              "You are a search assistant for Pat. " +
+              "Use web search tools to look up this query and return a concise, factual answer with clear sources when possible.\n\n" +
+              "User query: " + query
+          }
+        ]
+      }
+    ],
+    // Ask Gemini to use web search tooling
+    tools: [
+      { google_search: {} }
+    ]
+  };
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(body)
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    console.error("Gemini web_search error:", res.status, text);
+    throw new Error("Gemini web_search error: " + res.status);
+  }
+
+  const data = await res.json();
+
+  // Basic defensive parsing of Gemini response
+  // We expect: data.candidates[0].content.parts[*].text
+  const candidates = data.candidates || [];
+  if (!candidates.length) {
+    return "No result from Gemini.";
+  }
+
+  const parts = candidates[0].content?.parts || [];
+  const textParts = parts
+    .map(p => p.text)
+    .filter(Boolean);
+
+  const answer = textParts.join("\n\n").trim();
+  return answer || "No result from Gemini.";
+}
+```
+
+Notes:
+
+* Do not modify this function.
+* This is the ONLY place Gemini is used.
+* All reasoning and conversation stay with OpenAI.
+
+──────────────────────────────────────────────
+3) Declare the OpenAI tool schema for `web_search`
+──────────────────────────────────────────────
+
+Locate where you configure the OpenAI model for Pat.
+
+You likely already pass a `tools` or `functions` array to OpenAI (for Realtime or Chat Completions).
+
+Add a **single tool** called `web_search`:
+
+* If you are using the newer `tools` interface:
+
+```js
+const OPENAI_TOOLS = [
+  {
+    type: "function",
+    function: {
+      name: "web_search",
+      description: "Use the internet to fetch up-to-date information using Gemini web search. Only use this when you need current data or external facts.",
+      parameters: {
+        type: "object",
+        properties: {
+          query: {
+            type: "string",
+            description: "The exact search query to send to Gemini. Be specific and include all necessary context."
+          }
+        },
+        required: ["query"]
+      }
+    }
+  }
+];
+```
+
+Make sure this `OPENAI_TOOLS` array is included wherever you create the OpenAI session / completion. For example:
+
+* Realtime session: include `tools: OPENAI_TOOLS` when you create the session.
+* Chat Completions: include `tools: OPENAI_TOOLS` in the request body.
+
+If you already have a `tools` array, append this object instead of replacing the whole array.
+
+───────────────────────────────────────────────────────
+4) Implement proper function-call handling from OpenAI
+───────────────────────────────────────────────────────
+
+Now update the code where you handle OpenAI responses.
+
+You already have some Realtime / streaming pipeline for Pat.
+
+We need to detect **function calls**, run Gemini, then send the result back as a tool result.
+
+There are two common places this happens:
+
+1. For Chat Completions responses: `response.choices[0].message.tool_calls`
+2. For Realtime responses: event objects like `response.function_call` or similar, depending on your integration.
+
+Implement both patterns if useful, but at minimum handle **this logic**:
+
+1. Detect when the model requests a tool.
+2. If `name === "web_search"`, call `geminiWebSearch`.
+3. Send the tool result back into the conversation so OpenAI can answer as Pat.
+
+Add a generic helper:
+
+```js
+async function handleOpenAIToolCall(toolCall) {
+  const { name, arguments: rawArgs } = toolCall;
+
+  let args = {};
+  try {
+    args = typeof rawArgs === "string" ? JSON.parse(rawArgs) : rawArgs || {};
+  } catch (e) {
+    console.error("Failed to parse tool arguments:", rawArgs, e);
+  }
+
+  if (name === "web_search") {
+    const query = args.query || "";
+    console.log("Running web_search with Gemini. Query:", query);
+    const resultText = await geminiWebSearch(query);
+
+    return {
+      name,
+      result: resultText
+    };
+  }
+
+  // Unknown tools can be handled here:
+  console.warn("Unknown tool requested by OpenAI:", name);
+  return {
+    name,
+    result: "Tool '" + name + "' is not implemented on the server."
+  };
+}
+```
+
+──────────────────────────────────────────────
+5) Wire tool handling into your current pipeline
+──────────────────────────────────────────────
+
+A. If you use Chat Completions for text / reasoning:
+
+Find the code where you process OpenAI responses, something like:
+
+```js
+const completion = await openai.chat.completions.create({ ... });
+const message = completion.choices[0].message;
+```
+
+Extend it:
+
+```js
+const message = completion.choices[0].message;
+
+// If the model decided to call a tool:
+if (message.tool_calls && message.tool_calls.length > 0) {
+  for (const toolCall of message.tool_calls) {
+    const toolResult = await handleOpenAIToolCall({
+      name: toolCall.function.name,
+      arguments: toolCall.function.arguments
+    });
+
+    // Add tool result back into the messages array
+    messages.push(message);
+    messages.push({
+      role: "tool",
+      name: toolResult.name,
+      content: toolResult.result
+    });
+  }
+
+  // Call OpenAI again so Pat can answer using the tool result
+  const completion2 = await openai.chat.completions.create({
+    model,
+    messages,
+    tools: OPENAI_TOOLS
+  });
+
+  const finalMessage = completion2.choices[0].message;
+  // Send finalMessage back to the client / realtime session, as you already do
+}
+```
+
+B. If you are handling Realtime events (WebSocket):
+
+Find the event-handling section where you receive events from the OpenAI Realtime connection.
+
+Look for anything like:
+
+```js
+openaiRealtimeSocket.on("message", (event) => {
+  const data = JSON.parse(event.data.toString());
+  // ...
+});
+```
+
+Extend that logic so that if you see a function call, you route it through `handleOpenAIToolCall`.
+
+Example pattern (you adapt field names to your current code):
+
+```js
+openaiRealtimeSocket.on("message", async (raw) => {
+  let event;
+  try {
+    event = JSON.parse(raw.toString());
+  } catch (e) {
+    console.error("Failed to parse OpenAI realtime event:", raw, e);
+    return;
+  }
+
+  // Adjust this condition to your actual Realtime event schema
+  if (event.type === "response.function_call" || event.function_call) {
+    const fc = event.function_call || event.response?.function_call;
+    const toolResult = await handleOpenAIToolCall(fc);
+
+    // Now send the tool result back into the Realtime session.
+    // Use the same socket / channel you use for user input, but with a "tool_result" style payload.
+    // Adapt this envelope to match your Realtime client:
+
+    const toolEvent = {
+      type: "tool_result",
+      name: toolResult.name,
+      content: toolResult.result
+    };
+
+    openaiRealtimeSocket.send(JSON.stringify(toolEvent));
+    return;
+  }
+
+  // Existing handling for regular text/audio deltas etc.
+  // Do not change anything else here.
+});
+```
+
+Important:
+
+* Do **not** break existing streaming audio or text logic.
+* Only add the function-call branch and the `tool_result` send.
+* Make sure errors in Gemini do not crash the server; log them and send a fallback string like “I couldn’t reach search right now.”
+
+──────────────────────────────────────────────
+6) Keep Pat’s personality and voice 100% OpenAI
+──────────────────────────────────────────────
+
+Do not replace any OpenAI model calls with Gemini.
+
+* OpenAI stays in charge of:
+
+  * conversation
+  * reasoning
+  * personality
+  * voice / TTS / ASR / Realtime events
+
+* Gemini is used **only** inside `geminiWebSearch(query)` as an external HTTP tool for live internet knowledge.
+
+Double-check:
+
+* `GEMINI_API_KEY` is used only in `geminiWebSearch`.
+* All other LLM calls use `OPENAI_API_KEY`.
+
+Finish by:
+
+* Saving `server.js`.
+* Verifying the server starts without runtime errors.
+* Triggering a conversation where Pat is allowed to use `web_search` in the system prompt so we can test a real-time internet question.
+
+```
+
+---
+
+If you want next, I can write the **frontend side** steps so Replit wires the WebSocket to Pat and you can speak to Pat in a basic voice UI while still using this tool routing.
+::contentReference[oaicite:0]{index=0}
+```

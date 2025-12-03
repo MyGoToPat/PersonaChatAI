@@ -1,11 +1,13 @@
 import type { Express } from "express";
 import { type Server } from "http";
+import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { brainProcess } from "./lib/brain";
 import { DEFAULT_SYSTEM_PROMPT } from "./lib/brain";
 import { directorProcess } from "./lib/director";
 import { actorProcess } from "./lib/actor";
 import { textToSpeech, getAvailableVoices, type OpenAIVoice } from "./lib/tts";
+import { RealtimeSession } from "./lib/realtime-session";
 import { z } from "zod";
 
 // Request schemas
@@ -33,6 +35,130 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  
+  // Set up WebSocket server for realtime voice
+  const wss = new WebSocketServer({ server: httpServer, path: '/realtime' });
+  
+  wss.on('connection', async (clientWs: WebSocket) => {
+    console.log('[WebSocket] Client connected to /realtime');
+    
+    // Get persona for this session
+    const userId = "default_user";
+    let persona = await storage.getPersonaByUser(userId);
+    
+    // Create realtime session with OpenAI
+    const session = new RealtimeSession({
+      voice: persona?.voiceId || 'nova',
+      systemPrompt: persona?.systemPrompt || DEFAULT_SYSTEM_PROMPT
+    });
+
+    // Wire up session events to client
+    session.onAudioDelta((chunk: string) => {
+      if (clientWs.readyState === WebSocket.OPEN) {
+        clientWs.send(JSON.stringify({
+          type: 'audio_delta',
+          data: chunk
+        }));
+      }
+    });
+
+    session.onTextDelta((text: string, isFinal: boolean) => {
+      if (clientWs.readyState === WebSocket.OPEN) {
+        clientWs.send(JSON.stringify({
+          type: 'transcript_delta',
+          data: text,
+          isFinal
+        }));
+      }
+    });
+
+    session.onFunctionCall((call) => {
+      if (clientWs.readyState === WebSocket.OPEN) {
+        clientWs.send(JSON.stringify({
+          type: 'function_call',
+          name: call.name,
+          id: call.id
+        }));
+      }
+    });
+
+    session.onError((error: string) => {
+      if (clientWs.readyState === WebSocket.OPEN) {
+        clientWs.send(JSON.stringify({
+          type: 'error',
+          message: error
+        }));
+      }
+    });
+
+    session.onSessionReady(() => {
+      if (clientWs.readyState === WebSocket.OPEN) {
+        clientWs.send(JSON.stringify({
+          type: 'session_ready'
+        }));
+      }
+    });
+
+    // Connect to OpenAI
+    try {
+      await session.connect();
+      console.log('[WebSocket] OpenAI Realtime session connected');
+    } catch (error: any) {
+      console.error('[WebSocket] Failed to connect to OpenAI:', error);
+      clientWs.send(JSON.stringify({
+        type: 'error',
+        message: 'Failed to connect to AI service: ' + error.message
+      }));
+      clientWs.close();
+      return;
+    }
+
+    // Handle messages from client
+    clientWs.on('message', (data: Buffer) => {
+      try {
+        const message = JSON.parse(data.toString());
+        
+        switch (message.type) {
+          case 'audio_chunk':
+            // Forward audio to OpenAI
+            session.sendAudioChunk(message.data);
+            break;
+            
+          case 'commit_audio':
+            // User stopped speaking
+            session.commitAudio();
+            break;
+            
+          case 'interrupt':
+            // Barge-in: cancel current response
+            session.interrupt();
+            break;
+            
+          case 'text_message':
+            // Send text instead of audio
+            session.sendTextMessage(message.text);
+            break;
+            
+          default:
+            console.warn('[WebSocket] Unknown message type:', message.type);
+        }
+      } catch (error) {
+        console.error('[WebSocket] Error parsing client message:', error);
+      }
+    });
+
+    clientWs.on('close', () => {
+      console.log('[WebSocket] Client disconnected');
+      session.disconnect();
+    });
+
+    clientWs.on('error', (error) => {
+      console.error('[WebSocket] Client error:', error);
+      session.disconnect();
+    });
+  });
+
+  console.log('[WebSocket] Realtime voice endpoint ready at /realtime');
   
   // Health check
   app.get("/api/health", (req, res) => {

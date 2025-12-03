@@ -1,0 +1,346 @@
+// OpenAI Realtime API Session Manager
+// Full-duplex audio streaming with tool calling support
+
+import WebSocket from 'ws';
+import { OPENAI_TOOLS } from './tools';
+import { handleToolCall, type ToolCall } from './tool-handler';
+import { DEFAULT_SYSTEM_PROMPT } from './brain';
+
+export interface RealtimeSessionConfig {
+  voice?: string;
+  systemPrompt?: string;
+}
+
+export type AudioDeltaCallback = (chunk: string) => void;
+export type TextDeltaCallback = (text: string, isFinal: boolean) => void;
+export type FunctionCallCallback = (call: ToolCall) => void;
+export type ErrorCallback = (error: string) => void;
+export type SessionReadyCallback = () => void;
+
+export class RealtimeSession {
+  private ws: WebSocket | null = null;
+  private config: RealtimeSessionConfig;
+  private isConnected = false;
+  private pendingToolCalls: Map<string, ToolCall> = new Map();
+
+  private onAudioDeltaCallback: AudioDeltaCallback | null = null;
+  private onTextDeltaCallback: TextDeltaCallback | null = null;
+  private onFunctionCallCallback: FunctionCallCallback | null = null;
+  private onErrorCallback: ErrorCallback | null = null;
+  private onSessionReadyCallback: SessionReadyCallback | null = null;
+
+  constructor(config: RealtimeSessionConfig = {}) {
+    this.config = {
+      voice: config.voice || 'nova',
+      systemPrompt: config.systemPrompt || DEFAULT_SYSTEM_PROMPT
+    };
+  }
+
+  async connect(): Promise<void> {
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (!apiKey) {
+      throw new Error('OPENAI_API_KEY environment variable is not set');
+    }
+
+    return new Promise((resolve, reject) => {
+      console.log('[RealtimeSession] Connecting to OpenAI Realtime API...');
+
+      const url = 'wss://api.openai.com/v1/realtime?model=gpt-4o-realtime-preview-2024-12-17';
+      
+      this.ws = new WebSocket(url, {
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'OpenAI-Beta': 'realtime=v1'
+        }
+      });
+
+      this.ws.on('open', () => {
+        console.log('[RealtimeSession] WebSocket connected, configuring session...');
+        this.isConnected = true;
+        this.configureSession();
+        resolve();
+      });
+
+      this.ws.on('message', (data: WebSocket.RawData) => {
+        this.handleMessage(data);
+      });
+
+      this.ws.on('error', (error) => {
+        console.error('[RealtimeSession] WebSocket error:', error);
+        this.onErrorCallback?.(`WebSocket error: ${error.message}`);
+        reject(error);
+      });
+
+      this.ws.on('close', (code, reason) => {
+        console.log(`[RealtimeSession] WebSocket closed: ${code} - ${reason}`);
+        this.isConnected = false;
+      });
+    });
+  }
+
+  private configureSession(): void {
+    if (!this.ws || !this.isConnected) return;
+
+    const sessionConfig = {
+      type: 'session.update',
+      session: {
+        modalities: ['audio', 'text'],
+        voice: this.config.voice,
+        instructions: this.config.systemPrompt,
+        input_audio_format: 'pcm16',
+        output_audio_format: 'pcm16',
+        input_audio_transcription: {
+          model: 'whisper-1'
+        },
+        turn_detection: {
+          type: 'server_vad',
+          threshold: 0.5,
+          prefix_padding_ms: 300,
+          silence_duration_ms: 500
+        },
+        tools: OPENAI_TOOLS.map(tool => ({
+          type: tool.type,
+          name: tool.name,
+          description: tool.description,
+          parameters: tool.parameters
+        })),
+        tool_choice: 'auto'
+      }
+    };
+
+    console.log('[RealtimeSession] Sending session config with tools:', OPENAI_TOOLS.map(t => t.name));
+    this.ws.send(JSON.stringify(sessionConfig));
+  }
+
+  private handleMessage(data: WebSocket.RawData): void {
+    try {
+      const event = JSON.parse(data.toString());
+      
+      switch (event.type) {
+        case 'session.created':
+          console.log('[RealtimeSession] Session created successfully');
+          break;
+
+        case 'session.updated':
+          console.log('[RealtimeSession] Session updated, ready for audio');
+          this.onSessionReadyCallback?.();
+          break;
+
+        case 'response.audio.delta':
+          if (event.delta) {
+            this.onAudioDeltaCallback?.(event.delta);
+          }
+          break;
+
+        case 'response.audio_transcript.delta':
+          if (event.delta) {
+            this.onTextDeltaCallback?.(event.delta, false);
+          }
+          break;
+
+        case 'response.audio_transcript.done':
+          if (event.transcript) {
+            this.onTextDeltaCallback?.(event.transcript, true);
+          }
+          break;
+
+        case 'conversation.item.input_audio_transcription.completed':
+          console.log('[RealtimeSession] User transcript:', event.transcript);
+          break;
+
+        case 'response.function_call_arguments.delta':
+          break;
+
+        case 'response.function_call_arguments.done':
+          this.handleFunctionCall(event);
+          break;
+
+        case 'response.output_item.done':
+          if (event.item?.type === 'function_call') {
+            console.log('[RealtimeSession] Function call item completed:', event.item.name);
+          }
+          break;
+
+        case 'response.done':
+          console.log('[RealtimeSession] Response completed');
+          break;
+
+        case 'error':
+          console.error('[RealtimeSession] API error:', event.error);
+          this.onErrorCallback?.(event.error?.message || 'Unknown API error');
+          break;
+
+        case 'input_audio_buffer.speech_started':
+          console.log('[RealtimeSession] User started speaking');
+          break;
+
+        case 'input_audio_buffer.speech_stopped':
+          console.log('[RealtimeSession] User stopped speaking');
+          break;
+
+        case 'input_audio_buffer.committed':
+          console.log('[RealtimeSession] Audio buffer committed');
+          break;
+
+        case 'response.created':
+        case 'response.output_item.added':
+        case 'response.content_part.added':
+        case 'response.content_part.done':
+        case 'response.audio.done':
+        case 'conversation.item.created':
+        case 'rate_limits.updated':
+          break;
+
+        default:
+          if (event.type) {
+            console.log('[RealtimeSession] Unhandled event type:', event.type);
+          }
+      }
+    } catch (error) {
+      console.error('[RealtimeSession] Failed to parse message:', error);
+    }
+  }
+
+  private async handleFunctionCall(event: any): Promise<void> {
+    const callId = event.call_id;
+    const name = event.name;
+    const args = event.arguments;
+
+    console.log(`[RealtimeSession] Function call: ${name}(${args})`);
+
+    const toolCall: ToolCall = {
+      id: callId,
+      name: name,
+      arguments: args
+    };
+
+    this.onFunctionCallCallback?.(toolCall);
+
+    try {
+      const result = await handleToolCall(toolCall);
+      console.log(`[RealtimeSession] Tool result for ${name}:`, result.result.substring(0, 100) + '...');
+      this.sendToolResult(callId, result.result);
+    } catch (error: any) {
+      console.error(`[RealtimeSession] Tool execution failed for ${name}:`, error);
+      this.sendToolResult(callId, `Tool execution failed: ${error.message}`);
+    }
+  }
+
+  sendAudioChunk(base64Audio: string): void {
+    if (!this.ws || !this.isConnected) {
+      console.warn('[RealtimeSession] Cannot send audio: not connected');
+      return;
+    }
+
+    const event = {
+      type: 'input_audio_buffer.append',
+      audio: base64Audio
+    };
+
+    this.ws.send(JSON.stringify(event));
+  }
+
+  commitAudio(): void {
+    if (!this.ws || !this.isConnected) return;
+
+    const event = {
+      type: 'input_audio_buffer.commit'
+    };
+
+    console.log('[RealtimeSession] Committing audio buffer');
+    this.ws.send(JSON.stringify(event));
+
+    const responseEvent = {
+      type: 'response.create'
+    };
+    this.ws.send(JSON.stringify(responseEvent));
+  }
+
+  sendToolResult(callId: string, result: string): void {
+    if (!this.ws || !this.isConnected) return;
+
+    const itemEvent = {
+      type: 'conversation.item.create',
+      item: {
+        type: 'function_call_output',
+        call_id: callId,
+        output: result
+      }
+    };
+
+    console.log('[RealtimeSession] Sending tool result for call:', callId);
+    this.ws.send(JSON.stringify(itemEvent));
+
+    const responseEvent = {
+      type: 'response.create'
+    };
+    this.ws.send(JSON.stringify(responseEvent));
+  }
+
+  interrupt(): void {
+    if (!this.ws || !this.isConnected) return;
+
+    const event = {
+      type: 'response.cancel'
+    };
+
+    console.log('[RealtimeSession] Cancelling current response (barge-in)');
+    this.ws.send(JSON.stringify(event));
+  }
+
+  sendTextMessage(text: string): void {
+    if (!this.ws || !this.isConnected) return;
+
+    const itemEvent = {
+      type: 'conversation.item.create',
+      item: {
+        type: 'message',
+        role: 'user',
+        content: [{
+          type: 'input_text',
+          text: text
+        }]
+      }
+    };
+
+    this.ws.send(JSON.stringify(itemEvent));
+
+    const responseEvent = {
+      type: 'response.create'
+    };
+    this.ws.send(JSON.stringify(responseEvent));
+  }
+
+  disconnect(): void {
+    if (this.ws) {
+      console.log('[RealtimeSession] Disconnecting...');
+      this.ws.close();
+      this.ws = null;
+      this.isConnected = false;
+    }
+  }
+
+  onAudioDelta(callback: AudioDeltaCallback): void {
+    this.onAudioDeltaCallback = callback;
+  }
+
+  onTextDelta(callback: TextDeltaCallback): void {
+    this.onTextDeltaCallback = callback;
+  }
+
+  onFunctionCall(callback: FunctionCallCallback): void {
+    this.onFunctionCallCallback = callback;
+  }
+
+  onError(callback: ErrorCallback): void {
+    this.onErrorCallback = callback;
+  }
+
+  onSessionReady(callback: SessionReadyCallback): void {
+    this.onSessionReadyCallback = callback;
+  }
+
+  get connected(): boolean {
+    return this.isConnected;
+  }
+}

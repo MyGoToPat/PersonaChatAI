@@ -1,10 +1,12 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { useStore } from '@/lib/store';
 import { speak, startListening, stopListening, cancelSpeech, getFinalTranscript } from '@/lib/voice';
+import { RealtimeVoiceClient } from '@/lib/realtime-voice';
 import { AudioVisualizer } from '@/components/audio-visualizer';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Mic, MicOff, Settings, History, Volume2, X, AlertCircle, Loader2, Square } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
+import { Mic, MicOff, Settings, History, Volume2, X, AlertCircle, Loader2, Square, Zap, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'wouter';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -22,6 +24,14 @@ export default function Chat() {
   const [isLoading, setIsLoading] = useState(false);
   const [continuousMode, setContinuousMode] = useState(false);
   const stoppedRef = useRef(false);
+  
+  // Realtime mode state
+  const [realtimeMode, setRealtimeMode] = useState(false);
+  const [realtimeConnected, setRealtimeConnected] = useState(false);
+  const [realtimeConnecting, setRealtimeConnecting] = useState(false);
+  const [realtimeTranscript, setRealtimeTranscript] = useState("");
+  const [searchingWeb, setSearchingWeb] = useState(false);
+  const realtimeClientRef = useRef<RealtimeVoiceClient | null>(null);
 
   // Load persona on mount
   useEffect(() => {
@@ -36,6 +46,101 @@ export default function Chat() {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, transcriptOpen]);
+
+  // Connect/disconnect realtime client when mode changes
+  useEffect(() => {
+    if (realtimeMode && !realtimeConnected && !realtimeConnecting) {
+      connectRealtime();
+    } else if (!realtimeMode && realtimeConnected) {
+      disconnectRealtime();
+    }
+    
+    return () => {
+      if (realtimeClientRef.current) {
+        realtimeClientRef.current.disconnect();
+      }
+    };
+  }, [realtimeMode]);
+
+  const connectRealtime = async () => {
+    setRealtimeConnecting(true);
+    setError(null);
+    
+    try {
+      const client = new RealtimeVoiceClient();
+      
+      client.onTranscript((text, isFinal) => {
+        setRealtimeTranscript(text);
+        if (isFinal) {
+          setRealtimeTranscript("");
+        }
+      });
+      
+      client.onSpeaking((speaking) => {
+        setSpeaking(speaking);
+      });
+      
+      client.onError((err) => {
+        console.error('[RealtimeMode] Error:', err);
+        setError(err);
+      });
+      
+      client.onFunctionCall((name) => {
+        if (name === 'web_search') {
+          setSearchingWeb(true);
+          setTimeout(() => setSearchingWeb(false), 3000);
+        }
+      });
+      
+      client.onReady(() => {
+        console.log('[RealtimeMode] Session ready');
+        setRealtimeConnected(true);
+        setRealtimeConnecting(false);
+      });
+      
+      await client.connect();
+      realtimeClientRef.current = client;
+    } catch (err: any) {
+      console.error('[RealtimeMode] Connection failed:', err);
+      setError('Failed to connect: ' + err.message);
+      setRealtimeConnecting(false);
+      setRealtimeMode(false);
+    }
+  };
+
+  const disconnectRealtime = () => {
+    if (realtimeClientRef.current) {
+      realtimeClientRef.current.disconnect();
+      realtimeClientRef.current = null;
+    }
+    setRealtimeConnected(false);
+    setRecording(false);
+    setSpeaking(false);
+  };
+
+  const handleRealtimeToggleRecord = async () => {
+    if (!realtimeClientRef.current || !realtimeConnected) return;
+    
+    if (isRecording) {
+      realtimeClientRef.current.stopListening();
+      setRecording(false);
+    } else {
+      try {
+        await realtimeClientRef.current.startListening();
+        setRecording(true);
+      } catch (err: any) {
+        setError('Microphone access denied: ' + err.message);
+      }
+    }
+  };
+
+  const handleRealtimeStop = () => {
+    if (realtimeClientRef.current) {
+      realtimeClientRef.current.interrupt();
+    }
+    setRecording(false);
+    setSpeaking(false);
+  };
 
   // Function to restart listening in continuous mode
   const restartListening = useCallback(() => {
@@ -200,8 +305,10 @@ export default function Chat() {
     await handleSendMessage(text);
   };
 
-  const displayText = isRecording && interimTranscript ? interimTranscript : 
-                      (messages.length > 0 ? messages[messages.length - 1].content : "");
+  const displayText = realtimeMode 
+    ? (realtimeTranscript || "")
+    : (isRecording && interimTranscript ? interimTranscript : 
+       (messages.length > 0 ? messages[messages.length - 1].content : ""));
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-background text-foreground font-sans">
@@ -217,11 +324,36 @@ export default function Chat() {
 
       <header className="relative z-20 flex justify-between items-center p-6">
         <div className="flex items-center gap-2">
-           <div className={`w-3 h-3 rounded-full transition-colors ${isSpeaking ? 'bg-primary animate-pulse' : isLoading ? 'bg-yellow-500 animate-pulse' : 'bg-green-500'}`} data-testid="status-indicator" />
+           <div className={`w-3 h-3 rounded-full transition-colors ${
+             realtimeMode 
+               ? (realtimeConnected ? 'bg-green-500' : realtimeConnecting ? 'bg-yellow-500 animate-pulse' : 'bg-red-500')
+               : (isSpeaking ? 'bg-primary animate-pulse' : isLoading ? 'bg-yellow-500 animate-pulse' : 'bg-green-500')
+           }`} data-testid="status-indicator" />
            <span className="font-display font-bold text-xl tracking-tight">PAT</span>
-           {isLoading && <span className="text-xs text-muted-foreground ml-2">Thinking...</span>}
+           {realtimeMode && (
+             <span className={`text-xs ml-2 flex items-center gap-1 ${realtimeConnected ? 'text-green-500' : 'text-yellow-500'}`}>
+               <Zap className="w-3 h-3" />
+               {realtimeConnecting ? 'Connecting...' : realtimeConnected ? 'Realtime' : 'Disconnected'}
+             </span>
+           )}
+           {searchingWeb && (
+             <span className="text-xs text-blue-400 ml-2 flex items-center gap-1">
+               <Globe className="w-3 h-3 animate-spin" />
+               Searching web...
+             </span>
+           )}
+           {!realtimeMode && isLoading && <span className="text-xs text-muted-foreground ml-2">Thinking...</span>}
         </div>
-        <div className="flex gap-4">
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-muted-foreground">Realtime</span>
+            <Switch 
+              checked={realtimeMode}
+              onCheckedChange={setRealtimeMode}
+              disabled={realtimeConnecting}
+              data-testid="switch-realtime-mode"
+            />
+          </div>
           <Button 
             variant="ghost" 
             size="icon" 
@@ -404,15 +536,15 @@ export default function Chat() {
             <Button
               size="lg"
               className={`h-20 w-20 rounded-full shadow-2xl transition-all duration-300 ${isRecording ? 'bg-destructive hover:bg-destructive/90 scale-110 animate-pulse' : 'bg-primary hover:bg-primary/90 hover:scale-105'}`}
-              onClick={handleToggleRecord}
-              disabled={isLoading}
+              onClick={realtimeMode ? handleRealtimeToggleRecord : handleToggleRecord}
+              disabled={realtimeMode ? (!realtimeConnected || realtimeConnecting) : isLoading}
               data-testid="button-record"
             >
               {isRecording ? <MicOff className="w-8 h-8" /> : <Mic className="w-8 h-8" />}
             </Button>
             
             <AnimatePresence>
-              {(isSpeaking || isRecording || isLoading || continuousMode) && (
+              {(isSpeaking || isRecording || isLoading || continuousMode || (realtimeMode && realtimeConnected)) && (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -422,7 +554,7 @@ export default function Chat() {
                     size="lg"
                     variant="outline"
                     className="h-16 w-16 rounded-full border-2 border-red-500/50 bg-red-500/10 hover:bg-red-500/20 hover:border-red-500 text-red-500 shadow-lg"
-                    onClick={handleStop}
+                    onClick={realtimeMode ? handleRealtimeStop : handleStop}
                     data-testid="button-stop"
                   >
                     <Square className="w-6 h-6 fill-current" />
@@ -432,7 +564,10 @@ export default function Chat() {
             </AnimatePresence>
           </div>
           <p className="text-sm text-muted-foreground uppercase tracking-widest font-medium">
-            {isLoading ? "Processing..." : isRecording ? "Listening..." : isSpeaking ? "Speaking..." : continuousMode ? "Conversation Active" : "Tap to Speak"}
+            {realtimeMode 
+              ? (realtimeConnecting ? "Connecting..." : !realtimeConnected ? "Disconnected" : isRecording ? "Listening..." : isSpeaking ? "Speaking..." : "Ready - Tap to Speak")
+              : (isLoading ? "Processing..." : isRecording ? "Listening..." : isSpeaking ? "Speaking..." : continuousMode ? "Conversation Active" : "Tap to Speak")
+            }
           </p>
         </div>
       </main>
