@@ -1,6 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
 import { 
   type User, 
   type InsertUser,
@@ -87,7 +87,14 @@ export class DatabaseStorage implements IStorage {
     const result = await db.insert(messages).values(message).returning();
     // Neon HTTP driver may not return results, so fetch if needed
     if (!result || result.length === 0) {
-      const fetched = await db.select().from(messages).where(eq(messages.conversationId, message.conversationId)).limit(1);
+      // Get the latest message with matching role and content (order by id desc to get most recent)
+      const fetched = await db.select().from(messages)
+        .where(and(
+          eq(messages.conversationId, message.conversationId),
+          eq(messages.role, message.role)
+        ))
+        .orderBy(desc(messages.id))
+        .limit(1);
       if (fetched && fetched.length > 0) {
         return fetched[0];
       }

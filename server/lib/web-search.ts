@@ -24,7 +24,11 @@ export async function searchWeb(query: string): Promise<string> {
         tools: [{
           googleSearch: {}
         }],
-        systemInstruction: 'You are a web search assistant. When asked to search for information, use the Google Search tool to find current, accurate information from the web.'
+        system_instruction: {
+          parts: [{
+            text: 'You are a web search assistant. When asked to search for information, use the Google Search tool to find current, accurate information from the web.'
+          }]
+        }
       })
     });
 
