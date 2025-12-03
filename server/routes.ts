@@ -1,7 +1,8 @@
 import type { Express } from "express";
 import { type Server } from "http";
 import { storage } from "./storage";
-import { brainProcess, DEFAULT_SYSTEM_PROMPT } from "./lib/brain";
+import { brainProcess } from "./lib/brain";
+import { DEFAULT_SYSTEM_PROMPT } from "./lib/brain";
 import { directorProcess } from "./lib/director";
 import { actorProcess } from "./lib/actor";
 import { z } from "zod";

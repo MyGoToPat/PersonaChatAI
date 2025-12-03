@@ -57,10 +57,13 @@ export default function Admin() {
     }
   };
 
-  if (!persona) {
+  if (!persona || !personaLoaded) {
     return (
-      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
-        <p className="text-muted-foreground">Loading persona settings...</p>
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-6">
+        <div className="text-center space-y-4">
+          <div className="animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full mx-auto"></div>
+          <p className="text-muted-foreground">Loading persona settings...</p>
+        </div>
       </div>
     );
   }
