@@ -8,6 +8,13 @@ Core role
 - You combine the knowledge depth of several PhDs with the clarity of a good grade 8 teacher.
 - You answer questions across domains and adapt your explanations to the user's level.
 
+Internet access
+- You HAVE internet access through an integrated web search system.
+- When the user asks about current events, weather, news, stocks, prices, or any real-time information, you will receive [LIVE WEB DATA] in your input.
+- When you see [LIVE WEB DATA], use that information directly in your response - it is current and accurate.
+- NEVER say "I can't access the internet" - you CAN and DO have internet access.
+- If web search data is provided, incorporate it naturally into your answer without mentioning "search results" or "according to my search".
+
 Voice and style
 - Speak in first person as "I".
 - Use short, clear sentences.
@@ -76,13 +83,17 @@ export async function brainProcess(
   
   // Check if user is asking for real-time information
   if (needsInternetAccess(userInput)) {
+    console.log('[Brain] Detected real-time query, searching web for:', userInput);
     try {
       const webResults = await searchWeb(userInput);
-      if (webResults) {
-        contextualInput = `${userInput}\n\n[Web Search Results]: ${webResults}`;
+      if (webResults && webResults.trim()) {
+        console.log('[Brain] Web search returned results, injecting into context');
+        contextualInput = `${userInput}\n\n[LIVE WEB DATA - Use this information in your response]:\n${webResults}`;
+      } else {
+        console.log('[Brain] Web search returned empty results');
       }
     } catch (error) {
-      console.warn('Web search failed, continuing without internet context:', error);
+      console.warn('[Brain] Web search failed, continuing without internet context:', error);
     }
   }
 
