@@ -1,38 +1,105 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-http";
+import { eq } from "drizzle-orm";
+import { 
+  type User, 
+  type InsertUser,
+  type Conversation,
+  type InsertConversation,
+  type Message,
+  type InsertMessage,
+  type PersonaSettings,
+  type InsertPersonaSettings,
+  users,
+  conversations,
+  messages,
+  personaSettings
+} from "@shared/schema";
 
-// modify the interface with any CRUD methods
-// you might need
+const sql = neon(process.env.DATABASE_URL!);
+const db = drizzle(sql);
 
 export interface IStorage {
+  // User methods
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+
+  // Conversation methods
+  getConversation(id: number): Promise<Conversation | undefined>;
+  createConversation(conversation: InsertConversation): Promise<Conversation>;
+  getConversationsByUser(userId: string): Promise<Conversation[]>;
+
+  // Message methods
+  createMessage(message: InsertMessage): Promise<Message>;
+  getMessagesByConversation(conversationId: number): Promise<Message[]>;
+
+  // Persona methods
+  getPersonaByUser(userId: string): Promise<PersonaSettings | undefined>;
+  createPersona(persona: InsertPersonaSettings): Promise<PersonaSettings>;
+  updatePersona(id: number, persona: Partial<InsertPersonaSettings>): Promise<PersonaSettings | undefined>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
+  // User methods
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const result = await db.select().from(users).where(eq(users.id, id));
+    return result[0];
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const result = await db.select().from(users).where(eq(users.username, username));
+    return result[0];
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    const result = await db.insert(users).values(insertUser).returning();
+    return result[0];
+  }
+
+  // Conversation methods
+  async getConversation(id: number): Promise<Conversation | undefined> {
+    const result = await db.select().from(conversations).where(eq(conversations.id, id));
+    return result[0];
+  }
+
+  async createConversation(conversation: InsertConversation): Promise<Conversation> {
+    const result = await db.insert(conversations).values(conversation).returning();
+    return result[0];
+  }
+
+  async getConversationsByUser(userId: string): Promise<Conversation[]> {
+    return db.select().from(conversations).where(eq(conversations.userId, userId));
+  }
+
+  // Message methods
+  async createMessage(message: InsertMessage): Promise<Message> {
+    const result = await db.insert(messages).values(message).returning();
+    return result[0];
+  }
+
+  async getMessagesByConversation(conversationId: number): Promise<Message[]> {
+    return db.select().from(messages).where(eq(messages.conversationId, conversationId));
+  }
+
+  // Persona methods
+  async getPersonaByUser(userId: string): Promise<PersonaSettings | undefined> {
+    const result = await db.select().from(personaSettings).where(eq(personaSettings.userId, userId));
+    return result[0];
+  }
+
+  async createPersona(persona: InsertPersonaSettings): Promise<PersonaSettings> {
+    const result = await db.insert(personaSettings).values(persona).returning();
+    return result[0];
+  }
+
+  async updatePersona(id: number, persona: Partial<InsertPersonaSettings>): Promise<PersonaSettings | undefined> {
+    const result = await db.update(personaSettings)
+      .set({ ...persona, updatedAt: new Date() })
+      .where(eq(personaSettings.id, id))
+      .returning();
+    return result[0];
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
