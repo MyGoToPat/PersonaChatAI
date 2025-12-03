@@ -1,4 +1,5 @@
 // Server-side Brain - Calls OpenAI API with the system prompt
+import { searchWeb, needsInternetAccess } from './web-search';
 
 export const DEFAULT_SYSTEM_PROMPT = `You are Pat, a calm, educated, real-time conversational assistant that speaks through voice.
 
@@ -71,6 +72,20 @@ export async function brainProcess(
     throw new Error('OPENAI_API_KEY environment variable is not set');
   }
 
+  let contextualInput = userInput;
+  
+  // Check if user is asking for real-time information
+  if (needsInternetAccess(userInput)) {
+    try {
+      const webResults = await searchWeb(userInput);
+      if (webResults) {
+        contextualInput = `${userInput}\n\n[Web Search Results]: ${webResults}`;
+      }
+    } catch (error) {
+      console.warn('Web search failed, continuing without internet context:', error);
+    }
+  }
+
   // Build messages array
   const messages: ChatMessage[] = [
     { role: 'system', content: systemPrompt },
@@ -78,7 +93,7 @@ export async function brainProcess(
       role: msg.role as 'user' | 'assistant',
       content: msg.content
     })),
-    { role: 'user', content: userInput }
+    { role: 'user', content: contextualInput }
   ];
 
   try {
