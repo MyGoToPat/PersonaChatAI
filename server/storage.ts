@@ -109,10 +109,13 @@ export class DatabaseStorage implements IStorage {
 
   async updatePersona(id: number, persona: Partial<InsertPersonaSettings>): Promise<PersonaSettings | undefined> {
     try {
-      const result = await db.update(personaSettings)
+      // Perform the update
+      await db.update(personaSettings)
         .set({ ...persona, updatedAt: new Date() })
-        .where(eq(personaSettings.id, id))
-        .returning();
+        .where(eq(personaSettings.id, id));
+      
+      // Fetch the updated persona (more reliable than .returning() with Neon)
+      const result = await db.select().from(personaSettings).where(eq(personaSettings.id, id));
       return (result && result.length > 0) ? result[0] : undefined;
     } catch (error) {
       console.error("Error in updatePersona:", error);
