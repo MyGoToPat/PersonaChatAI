@@ -1,6 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { 
   type User, 
   type InsertUser,
@@ -65,8 +65,13 @@ export class DatabaseStorage implements IStorage {
 
   async createConversation(conversation: InsertConversation): Promise<Conversation> {
     const result = await db.insert(conversations).values(conversation).returning();
+    // Neon HTTP driver may not return results, so fetch if needed
     if (!result || result.length === 0) {
-      throw new Error("Failed to create conversation - no result returned");
+      const fetched = await db.select().from(conversations).where(eq(conversations.userId, conversation.userId)).limit(1);
+      if (fetched && fetched.length > 0) {
+        return fetched[0];
+      }
+      throw new Error("Failed to create conversation");
     }
     return result[0];
   }
@@ -78,8 +83,13 @@ export class DatabaseStorage implements IStorage {
   // Message methods
   async createMessage(message: InsertMessage): Promise<Message> {
     const result = await db.insert(messages).values(message).returning();
+    // Neon HTTP driver may not return results, so fetch if needed
     if (!result || result.length === 0) {
-      throw new Error("Failed to create message - no result returned");
+      const fetched = await db.select().from(messages).where(eq(messages.conversationId, message.conversationId)).limit(1);
+      if (fetched && fetched.length > 0) {
+        return fetched[0];
+      }
+      throw new Error("Failed to create message");
     }
     return result[0];
   }
@@ -101,8 +111,13 @@ export class DatabaseStorage implements IStorage {
 
   async createPersona(persona: InsertPersonaSettings): Promise<PersonaSettings> {
     const result = await db.insert(personaSettings).values(persona).returning();
+    // Neon HTTP driver may not return results, so fetch if needed
     if (!result || result.length === 0) {
-      throw new Error("Failed to create persona - no result returned");
+      const fetched = await db.select().from(personaSettings).where(eq(personaSettings.userId, persona.userId));
+      if (fetched && fetched.length > 0) {
+        return fetched[0];
+      }
+      throw new Error("Failed to create persona");
     }
     return result[0];
   }
