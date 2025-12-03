@@ -1,71 +1,62 @@
-// Voice service using Web Speech API for TTS and STT
+// Voice service - TTS via OpenAI API, STT via Web Speech API
+import { textToSpeech as apiTextToSpeech } from './api';
 
-// Text-to-Speech
-export function speak(text: string, onStart?: () => void, onEnd?: () => void): void {
-  if (!('speechSynthesis' in window)) {
-    console.warn('Text-to-Speech not supported in this browser');
-    onEnd?.();
-    return;
-  }
+let currentAudio: HTMLAudioElement | null = null;
 
-  // Cancel any ongoing speech
-  window.speechSynthesis.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  
-  // Configure voice settings for a warm, natural sound
-  utterance.rate = 0.95; // Slightly slower for clarity
-  utterance.pitch = 1.0;
-  utterance.volume = 1.0;
-
-  // Try to find a good English voice
-  const voices = window.speechSynthesis.getVoices();
-  const preferredVoice = voices.find(v => 
-    v.name.includes('Samantha') || 
-    v.name.includes('Google US English') ||
-    v.name.includes('Microsoft Zira') ||
-    v.name.includes('English') && v.lang.startsWith('en')
-  ) || voices.find(v => v.lang.startsWith('en')) || voices[0];
-  
-  if (preferredVoice) {
-    utterance.voice = preferredVoice;
-  }
-
-  utterance.onstart = () => {
-    onStart?.();
-  };
-
-  utterance.onend = () => {
-    onEnd?.();
-  };
-
-  utterance.onerror = (event) => {
-    console.error('Speech synthesis error:', event);
-    onEnd?.();
-  };
-
-  window.speechSynthesis.speak(utterance);
-}
-
-// Ensure voices are loaded (they load async in some browsers)
-export function loadVoices(): Promise<SpeechSynthesisVoice[]> {
-  return new Promise((resolve) => {
-    const voices = window.speechSynthesis.getVoices();
-    if (voices.length > 0) {
-      resolve(voices);
-      return;
-    }
+// Text-to-Speech using OpenAI's gpt-4o-mini-tts
+export async function speak(
+  text: string, 
+  options?: { voice?: string; speed?: number; instructions?: string },
+  onStart?: () => void, 
+  onEnd?: () => void
+): Promise<void> {
+  try {
+    // Stop any ongoing speech
+    cancelSpeech();
     
-    window.speechSynthesis.onvoiceschanged = () => {
-      resolve(window.speechSynthesis.getVoices());
+    onStart?.();
+    
+    // Call OpenAI TTS API via our backend
+    const audioBlob = await apiTextToSpeech(text, options);
+    
+    // Create audio element and play
+    const audioUrl = URL.createObjectURL(audioBlob);
+    currentAudio = new Audio(audioUrl);
+    
+    currentAudio.onended = () => {
+      URL.revokeObjectURL(audioUrl);
+      currentAudio = null;
+      onEnd?.();
     };
     
-    // Fallback timeout
-    setTimeout(() => resolve(window.speechSynthesis.getVoices()), 1000);
-  });
+    currentAudio.onerror = (error) => {
+      console.error('Audio playback error:', error);
+      URL.revokeObjectURL(audioUrl);
+      currentAudio = null;
+      onEnd?.();
+    };
+    
+    await currentAudio.play();
+  } catch (error) {
+    console.error('TTS error:', error);
+    onEnd?.();
+    throw error;
+  }
 }
 
-// Speech-to-Text
+export function cancelSpeech(): void {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    currentAudio = null;
+  }
+}
+
+export function isSpeaking(): boolean {
+  return currentAudio !== null && !currentAudio.paused;
+}
+
+// Speech-to-Text using Web Speech API
 interface SpeechRecognitionResult {
   transcript: string;
   isFinal: boolean;
@@ -83,7 +74,7 @@ export function startListening(
   const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
   
   if (!SpeechRecognition) {
-    onError?.('Speech recognition not supported in this browser');
+    onError?.('Speech recognition not supported in this browser. Please use Chrome, Edge, or Safari.');
     return false;
   }
 
@@ -107,6 +98,8 @@ export function startListening(
         onError?.('Microphone access denied. Please allow microphone access in your browser settings.');
       } else if (event.error === 'no-speech') {
         onError?.('No speech detected. Please try again.');
+      } else if (event.error === 'network') {
+        onError?.('Network error. Please check your internet connection.');
       } else {
         onError?.(`Speech recognition error: ${event.error}`);
       }
@@ -120,7 +113,7 @@ export function startListening(
     return true;
   } catch (error) {
     console.error('Failed to start speech recognition:', error);
-    onError?.('Failed to start speech recognition');
+    onError?.('Failed to start speech recognition. Please try again.');
     return false;
   }
 }
@@ -129,11 +122,5 @@ export function stopListening(): void {
   if (recognition) {
     recognition.stop();
     recognition = null;
-  }
-}
-
-export function cancelSpeech(): void {
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
   }
 }

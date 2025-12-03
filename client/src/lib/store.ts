@@ -53,8 +53,6 @@ export const useStore = create<AppState>()(
           messages: [...state.messages, tempUserMessage]
         }));
 
-        set({ isSpeaking: true });
-
         try {
           // Call backend API
           const result = await apiProcessMessage(text, state.conversationId || undefined);
@@ -72,10 +70,6 @@ export const useStore = create<AppState>()(
               result.message // Add assistant message from API
             ]
           }));
-
-          // Simulate speaking time based on content length
-          const speakingTime = result.message.content.length * 50;
-          await new Promise(resolve => setTimeout(resolve, speakingTime));
           
         } catch (error: any) {
           console.error('Failed to process message:', error);
@@ -90,7 +84,7 @@ export const useStore = create<AppState>()(
             }]
           }));
         } finally {
-          set({ isSpeaking: false });
+          // Note: isSpeaking is controlled by the chat component when TTS completes
         }
       },
 

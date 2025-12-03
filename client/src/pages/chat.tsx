@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { useStore } from '@/lib/store';
-import { speak, startListening, stopListening, cancelSpeech, loadVoices } from '@/lib/voice';
+import { speak, startListening, stopListening, cancelSpeech } from '@/lib/voice';
 import { AudioVisualizer } from '@/components/audio-visualizer';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Mic, MicOff, Settings, History, Volume2, X, AlertCircle } from 'lucide-react';
+import { Mic, MicOff, Settings, History, Volume2, X, AlertCircle, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'wouter';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -12,19 +12,14 @@ import bgImage from '@assets/generated_images/background_texture_for_voice_inter
 import avatarImage from '@assets/generated_images/abstract_avatar_for_ai_voice_assistant.png';
 
 export default function Chat() {
-  const { messages, isRecording, isSpeaking, setRecording, setSpeaking, processUserMessage, loadPersona, personaLoaded } = useStore();
+  const { messages, persona, isRecording, isSpeaking, setRecording, setSpeaking, processUserMessage, loadPersona, personaLoaded } = useStore();
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [inputText, setInputText] = useState("");
   const [interimTranscript, setInterimTranscript] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [hasGreeted, setHasGreeted] = useState(false);
-  const [voicesLoaded, setVoicesLoaded] = useState(false);
-
-  // Load voices on mount
-  useEffect(() => {
-    loadVoices().then(() => setVoicesLoaded(true));
-  }, []);
+  const [isLoading, setIsLoading] = useState(false);
 
   // Load persona on mount
   useEffect(() => {
@@ -33,23 +28,33 @@ export default function Chat() {
     }
   }, [loadPersona, personaLoaded]);
 
-  // Greet user when app is ready
+  // Greet user when persona is loaded
   useEffect(() => {
-    if (personaLoaded && voicesLoaded && !hasGreeted) {
+    if (personaLoaded && persona && !hasGreeted) {
       setHasGreeted(true);
       const greeting = "Hello! I'm Pat. It's great to meet you. How can I help you today?";
       
       // Slight delay for smooth UX
-      setTimeout(() => {
+      setTimeout(async () => {
         setSpeaking(true);
-        speak(
-          greeting,
-          () => {}, // onStart
-          () => setSpeaking(false) // onEnd
-        );
-      }, 500);
+        try {
+          await speak(
+            greeting,
+            { 
+              voice: persona.voiceId || 'verse',
+              speed: parseFloat(persona.voiceSpeed || '1.0'),
+              instructions: persona.voiceInstructions
+            },
+            () => {}, // onStart
+            () => setSpeaking(false) // onEnd
+          );
+        } catch (error) {
+          console.error('Greeting failed:', error);
+          setSpeaking(false);
+        }
+      }, 800);
     }
-  }, [personaLoaded, voicesLoaded, hasGreeted, setSpeaking]);
+  }, [personaLoaded, persona, hasGreeted, setSpeaking]);
 
   // Scroll to bottom when messages update
   useEffect(() => {
@@ -59,19 +64,31 @@ export default function Chat() {
   }, [messages, transcriptOpen]);
 
   // Speak new assistant messages
+  const lastSpokenMessageRef = useRef<number | null>(null);
+  
   useEffect(() => {
-    if (messages.length > 0) {
+    if (messages.length > 0 && persona) {
       const lastMessage = messages[messages.length - 1];
-      if (lastMessage.role === 'assistant' && !isSpeaking) {
+      if (lastMessage.role === 'assistant' && lastMessage.id !== lastSpokenMessageRef.current) {
+        lastSpokenMessageRef.current = lastMessage.id;
         setSpeaking(true);
+        
         speak(
           lastMessage.content,
+          {
+            voice: persona.voiceId || 'verse',
+            speed: parseFloat(persona.voiceSpeed || '1.0'),
+            instructions: persona.voiceInstructions
+          },
           () => {}, // onStart
           () => setSpeaking(false) // onEnd
-        );
+        ).catch(error => {
+          console.error('Speech failed:', error);
+          setSpeaking(false);
+        });
       }
     }
-  }, [messages]);
+  }, [messages, persona, setSpeaking]);
 
   const handleToggleRecord = () => {
     setError(null);
@@ -86,7 +103,7 @@ export default function Chat() {
       if (finalText.trim()) {
         setInputText("");
         setInterimTranscript("");
-        processUserMessage(finalText.trim());
+        handleSendMessage(finalText.trim());
       }
     } else {
       // Start recording
@@ -107,7 +124,7 @@ export default function Chat() {
           if (finalText.trim()) {
             setInputText("");
             setInterimTranscript("");
-            processUserMessage(finalText.trim());
+            handleSendMessage(finalText.trim());
           }
         },
         (errorMsg) => {
@@ -122,18 +139,27 @@ export default function Chat() {
     }
   };
   
-  const handleSubmit = async (e?: React.FormEvent) => {
-    e?.preventDefault();
-    if (!inputText.trim()) return;
-    
+  const handleSendMessage = async (text: string) => {
+    setIsLoading(true);
     cancelSpeech();
     setSpeaking(false);
+    
+    try {
+      await processUserMessage(text);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  
+  const handleSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!inputText.trim() || isLoading) return;
     
     const text = inputText;
     setInputText("");
     setInterimTranscript("");
     
-    await processUserMessage(text);
+    await handleSendMessage(text);
   };
 
   const displayText = isRecording && interimTranscript ? interimTranscript : 
@@ -153,8 +179,9 @@ export default function Chat() {
 
       <header className="relative z-20 flex justify-between items-center p-6">
         <div className="flex items-center gap-2">
-           <div className={`w-3 h-3 rounded-full transition-colors ${isSpeaking ? 'bg-primary animate-pulse' : 'bg-green-500'}`} data-testid="status-indicator" />
+           <div className={`w-3 h-3 rounded-full transition-colors ${isSpeaking ? 'bg-primary animate-pulse' : isLoading ? 'bg-yellow-500 animate-pulse' : 'bg-green-500'}`} data-testid="status-indicator" />
            <span className="font-display font-bold text-xl tracking-tight">PAT</span>
+           {isLoading && <span className="text-xs text-muted-foreground ml-2">Thinking...</span>}
         </div>
         <div className="flex gap-4">
           <Button 
@@ -183,7 +210,7 @@ export default function Chat() {
             transition={{ duration: 1 }}
             className="relative w-64 h-64 mb-8"
           >
-            <div className={`absolute inset-0 rounded-full bg-primary/20 blur-3xl transition-all duration-1000 ${isSpeaking ? 'scale-125 opacity-70' : isRecording ? 'scale-110 opacity-50' : 'scale-100 opacity-30'}`} />
+            <div className={`absolute inset-0 rounded-full bg-primary/20 blur-3xl transition-all duration-1000 ${isSpeaking ? 'scale-125 opacity-70' : isRecording ? 'scale-110 opacity-50' : isLoading ? 'scale-105 opacity-40' : 'scale-100 opacity-30'}`} />
             
             <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-white/10 shadow-2xl ring-1 ring-primary/20">
               <img 
@@ -214,6 +241,17 @@ export default function Chat() {
                   data-testid="status-listening"
                 >
                   <Mic className="w-3 h-3 animate-pulse" /> Listening...
+                </motion.div>
+              )}
+              {isLoading && !isSpeaking && !isRecording && (
+                <motion.div 
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-yellow-500/20 border border-yellow-500/30 text-xs font-medium text-yellow-500 flex items-center gap-2"
+                  data-testid="status-thinking"
+                >
+                  <Loader2 className="w-3 h-3 animate-spin" /> Thinking...
                 </motion.div>
               )}
             </AnimatePresence>
@@ -267,6 +305,7 @@ export default function Chat() {
                onChange={(e) => setInputText(e.target.value)}
                placeholder="Type a message or tap the mic to speak..."
                className="w-full bg-white/5 border border-white/10 rounded-full px-6 py-4 text-center text-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground/50"
+               disabled={isLoading}
                data-testid="input-message"
              />
           </form>
@@ -275,12 +314,13 @@ export default function Chat() {
             size="lg"
             className={`h-20 w-20 rounded-full shadow-2xl transition-all duration-300 ${isRecording ? 'bg-destructive hover:bg-destructive/90 scale-110 animate-pulse' : 'bg-primary hover:bg-primary/90 hover:scale-105'}`}
             onClick={handleToggleRecord}
+            disabled={isLoading}
             data-testid="button-record"
           >
             {isRecording ? <MicOff className="w-8 h-8" /> : <Mic className="w-8 h-8" />}
           </Button>
           <p className="text-sm text-muted-foreground uppercase tracking-widest font-medium">
-            {isRecording ? "Tap to stop" : "Tap to Speak"}
+            {isLoading ? "Processing..." : isRecording ? "Tap to stop" : "Tap to Speak"}
           </p>
         </div>
       </main>

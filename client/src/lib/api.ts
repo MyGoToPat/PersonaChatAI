@@ -37,8 +37,15 @@ export interface PersonaSettings {
   userId: string;
   name: string;
   systemPrompt: string;
+  voiceId: string;
   voiceSpeed: string;
-  voicePitch: string;
+  voiceInstructions: string;
+}
+
+export interface Voice {
+  id: string;
+  name: string;
+  description: string;
 }
 
 export async function processMessage(text: string, conversationId?: number): Promise<{
@@ -91,4 +98,33 @@ export async function updatePersona(id: number, updates: Partial<Omit<PersonaSet
   }
 
   return response.json();
+}
+
+export async function getVoices(): Promise<{ voices: Voice[] }> {
+  const response = await fetch('/api/voices');
+  
+  if (!response.ok) {
+    throw new Error('Failed to fetch voices');
+  }
+
+  return response.json();
+}
+
+export async function textToSpeech(text: string, options?: {
+  voice?: string;
+  speed?: number;
+  instructions?: string;
+}): Promise<Blob> {
+  const response = await fetch('/api/tts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, ...options })
+  });
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ error: 'Failed to generate speech' }));
+    throw new Error(error.error || 'Failed to generate speech');
+  }
+
+  return response.blob();
 }

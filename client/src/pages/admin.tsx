@@ -4,25 +4,36 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Slider } from '@/components/ui/slider';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ArrowLeft, Save } from 'lucide-react';
+import { ArrowLeft, Save, Volume2 } from 'lucide-react';
 import { Link } from 'wouter';
 import { useToast } from '@/hooks/use-toast';
 import { useForm } from 'react-hook-form';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { getVoices, type Voice } from '@/lib/api';
+import { speak, cancelSpeech } from '@/lib/voice';
 
 export default function Admin() {
   const { persona, updatePersona, loadPersona, personaLoaded } = useStore();
   const { toast } = useToast();
+  const [voices, setVoices] = useState<Voice[]>([]);
+  const [isTestingVoice, setIsTestingVoice] = useState(false);
   
   const { register, handleSubmit, setValue, watch } = useForm({
     defaultValues: {
       name: '',
       systemPrompt: '',
+      voiceId: 'verse',
       voiceSpeed: '1.0',
-      voicePitch: '1.0',
+      voiceInstructions: '',
     }
   });
+
+  // Load voices
+  useEffect(() => {
+    getVoices().then(({ voices }) => setVoices(voices)).catch(console.error);
+  }, []);
 
   // Load persona on mount
   useEffect(() => {
@@ -36,10 +47,42 @@ export default function Admin() {
     if (persona) {
       setValue('name', persona.name);
       setValue('systemPrompt', persona.systemPrompt);
+      setValue('voiceId', persona.voiceId || 'verse');
       setValue('voiceSpeed', persona.voiceSpeed);
-      setValue('voicePitch', persona.voicePitch);
+      setValue('voiceInstructions', persona.voiceInstructions || '');
     }
   }, [persona, setValue]);
+
+  const testVoice = async () => {
+    setIsTestingVoice(true);
+    const testText = `Hello! I'm ${watch('name') || 'Pat'}. This is how I'll sound during our conversations.`;
+    
+    try {
+      await speak(
+        testText,
+        {
+          voice: watch('voiceId'),
+          speed: parseFloat(watch('voiceSpeed')),
+          instructions: watch('voiceInstructions')
+        },
+        () => {},
+        () => setIsTestingVoice(false)
+      );
+    } catch (error) {
+      console.error('Voice test failed:', error);
+      setIsTestingVoice(false);
+      toast({
+        title: "Voice Test Failed",
+        description: "Could not play the test voice. Please check your API key.",
+        variant: "destructive"
+      });
+    }
+  };
+
+  const stopVoiceTest = () => {
+    cancelSpeech();
+    setIsTestingVoice(false);
+  };
 
   const onSubmit = async (data: any) => {
     try {
@@ -122,13 +165,32 @@ export default function Admin() {
           <div className="space-y-6">
             <Card className="bg-card border-border">
               <CardHeader>
-                <CardTitle className="text-primary">3. Actor (TTS)</CardTitle>
-                <CardDescription>Global audio rendering settings.</CardDescription>
+                <CardTitle className="text-primary">3. Actor (OpenAI TTS)</CardTitle>
+                <CardDescription>Voice synthesis using OpenAI's gpt-4o-mini-tts model.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
+                <div className="space-y-2">
+                  <Label>Voice</Label>
+                  <Select value={watch('voiceId')} onValueChange={(val) => setValue('voiceId', val)}>
+                    <SelectTrigger className="bg-black/20 border-white/10" data-testid="select-voice">
+                      <SelectValue placeholder="Select a voice" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {voices.map((voice) => (
+                        <SelectItem key={voice.id} value={voice.id}>
+                          <div className="flex flex-col">
+                            <span className="font-medium">{voice.name}</span>
+                            <span className="text-xs text-muted-foreground">{voice.description}</span>
+                          </div>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
                 <div className="space-y-4">
                   <div className="flex justify-between">
-                    <Label>Base Speaking Rate</Label>
+                    <Label>Speaking Rate</Label>
                     <span className="text-xs text-muted-foreground">{watch('voiceSpeed')}x</span>
                   </div>
                   <Slider 
@@ -141,20 +203,28 @@ export default function Admin() {
                   />
                 </div>
                 
-                <div className="space-y-4">
-                  <div className="flex justify-between">
-                    <Label>Base Pitch</Label>
-                    <span className="text-xs text-muted-foreground">{watch('voicePitch')}</span>
-                  </div>
-                  <Slider 
-                    value={[parseFloat(watch('voicePitch'))]}
-                    max={1.5} 
-                    min={0.5} 
-                    step={0.1}
-                    onValueChange={(val) => setValue('voicePitch', val[0].toString())}
-                    data-testid="slider-pitch"
+                <div className="space-y-2">
+                  <Label htmlFor="voiceInstructions">Voice Instructions</Label>
+                  <Textarea 
+                    id="voiceInstructions" 
+                    {...register("voiceInstructions")} 
+                    className="min-h-[100px] bg-black/20 border-white/10 text-xs"
+                    placeholder="E.g., Speak with a calm, warm tone. Use natural pacing..."
+                    data-testid="input-voice-instructions"
                   />
+                  <p className="text-xs text-muted-foreground">Instructions for how the voice should sound (tone, emotion, style).</p>
                 </div>
+
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  className="w-full gap-2"
+                  onClick={isTestingVoice ? stopVoiceTest : testVoice}
+                  data-testid="button-test-voice"
+                >
+                  <Volume2 className="w-4 h-4" />
+                  {isTestingVoice ? 'Stop Test' : 'Test Voice'}
+                </Button>
               </CardContent>
             </Card>
             
@@ -165,7 +235,7 @@ export default function Admin() {
                <CardContent className="text-xs text-muted-foreground space-y-3">
                  <p><strong>Brain:</strong> Generates raw text using OpenAI GPT-4o based on the System Prompt.</p>
                  <p><strong>Director:</strong> Adds prosody tags (tone, pace, pauses) to structure the text.</p>
-                 <p><strong>Actor:</strong> Converts structured text into SSML for TTS engines.</p>
+                 <p><strong>Actor:</strong> Uses OpenAI gpt-4o-mini-tts to convert text to speech with the selected voice.</p>
                </CardContent>
             </Card>
           </div>

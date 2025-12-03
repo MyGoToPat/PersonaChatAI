@@ -60,8 +60,9 @@ export const personaSettings = pgTable("persona_settings", {
   userId: text("user_id").notNull().default("default_user"),
   name: text("name").notNull(),
   systemPrompt: text("system_prompt").notNull(),
+  voiceId: text("voice_id").notNull().default("verse"), // OpenAI TTS voice
   voiceSpeed: text("voice_speed").notNull().default("1.0"),
-  voicePitch: text("voice_pitch").notNull().default("1.0"),
+  voiceInstructions: text("voice_instructions").notNull().default("Speak in a calm, warm, educated tone. Sound like a thoughtful conversational partner who genuinely cares. Use natural pacing with appropriate pauses."),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });

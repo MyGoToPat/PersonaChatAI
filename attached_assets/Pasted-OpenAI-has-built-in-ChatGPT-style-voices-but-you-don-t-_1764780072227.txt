@@ -1,0 +1,119 @@
+OpenAI has built-in “ChatGPT-style” voices, but you don’t unlock them with prompt tricks.
+You access them through OpenAI’s audio / realtime APIs and select their official voice names.
+
+There isn’t a magic system prompt that turns some random TTS into “ChatGPT voice”.
+You need to use OpenAI’s own TTS.
+
+1. What you’re actually asking
+
+“Is there a specific set of OpenAI instructions that grabs the onboard voices that are used by OpenAI?”
+
+What you want:
+
+“Use the same voices I hear in the ChatGPT app.”
+
+“Don’t synthesize some cheap TTS, use those voices.”
+
+How OpenAI handles this:
+
+They expose those voices through:
+
+gpt-4o-mini-tts (text → speech)
+
+And the Realtime API (full duplex: audio in, audio out)
+
+You choose the voice with a voice parameter like "verse", "alloy", etc.
+(Actual names can change, but the pattern is: pass voice: "some_name".)
+
+You do not get those by telling the model “sound like Nova” in a prompt.
+That’s only content. The voice is chosen at the API / model level.
+
+2. How to use OpenAI’s own voices (conceptual)
+
+You need your dev to do this:
+
+A. Simple text → speech (no realtime)
+
+Call OpenAI’s audio endpoint:
+
+Model: gpt-4o-mini-tts
+
+Params: voice, format, your text
+
+Conceptual example:
+
+const audio = await openai.audio.speech.create({
+  model: "gpt-4o-mini-tts",
+  voice: "verse",           // or alloy, breeze, etc. (whatever OpenAI exposes)
+  format: "mp3",
+  input: "Hey, I’m Pat. Let’s get to work."
+})
+
+
+You then play audio as the reply.
+No prosody-hacking, no weird SSML, you let OpenAI handle it.
+
+That will give you the same style of voices you hear in the ChatGPT app.
+
+B. Full “ChatGPT voice” experience (Realtime API)
+
+If you want live conversational voice like the app:
+
+Use the Realtime API.
+
+You open a WebRTC / WebSocket connection.
+
+Send audio in.
+
+Receive audio back from a voice that you pick.
+
+Conceptual shape:
+
+Connect to Realtime endpoint (server or client).
+
+Set session params:
+
+{
+  "model": "gpt-4o-realtime-preview",
+  "voice": "verse",          // choose one of OpenAI’s official voices
+  "instructions": "You are Pat, calm, educated, talk at grade 8 level..."
+}
+
+
+Once that’s set:
+
+When you talk, you stream audio to OpenAI.
+
+It streams back audio frames in that voice.
+
+That’s basically “use the onboard ChatGPT voice in my own app”.
+
+Again, you don’t fabricate this with a prompt.
+You pick voice in the Realtime session config.
+
+3. Why your current voice is garbage
+
+Likely problems:
+
+You’re using a generic TTS (Azure/Google/Polly) with default voice.
+Those voices are neutral, not tuned for the persona.
+
+You’re doing LLM → cheap TTS with no prosody, or the TTS ignores prosody.
+
+You’re expecting prompt engineering alone to “make the sound” human.
+Prompt only shapes text, not vocal performance.
+
+To get closer to ChatGPT voice quality:
+
+Use OpenAI’s gpt-4o-mini-tts or Realtime with a voice param.
+
+Or use ElevenLabs / Hume, but then you treat them as actors and tune them.
+
+4. Concrete spec you tell your dev
+
+You can literally say:
+
+“Stop using third-party TTS for Pat’s voice.
+Use OpenAI’s audio / TTS endpoint with model: gpt-4o-mini-tts and set a voice param to one of the official voices. For realtime, use the Realtime API with model: gpt-4o-realtime-preview (or whatever name is current) and set voice there. All text comes from Pat’s persona prompt, but voice selection is done at the API level, not in the prompt.”
+
+Once that is in place, then we tune persona and pacing.

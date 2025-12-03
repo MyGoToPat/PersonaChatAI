@@ -5,6 +5,7 @@ import { brainProcess } from "./lib/brain";
 import { DEFAULT_SYSTEM_PROMPT } from "./lib/brain";
 import { directorProcess } from "./lib/director";
 import { actorProcess } from "./lib/actor";
+import { textToSpeech, getAvailableVoices, type OpenAIVoice } from "./lib/tts";
 import { z } from "zod";
 
 // Request schemas
@@ -16,8 +17,16 @@ const processMessageSchema = z.object({
 const updatePersonaSchema = z.object({
   name: z.string().optional(),
   systemPrompt: z.string().optional(),
+  voiceId: z.string().optional(),
   voiceSpeed: z.string().optional(),
-  voicePitch: z.string().optional(),
+  voiceInstructions: z.string().optional(),
+});
+
+const ttsSchema = z.object({
+  text: z.string(),
+  voice: z.string().optional(),
+  speed: z.number().optional(),
+  instructions: z.string().optional(),
 });
 
 export async function registerRoutes(
@@ -61,8 +70,9 @@ export async function registerRoutes(
           userId,
           name: "Pat",
           systemPrompt: DEFAULT_SYSTEM_PROMPT,
+          voiceId: "verse",
           voiceSpeed: "1.0",
-          voicePitch: "1.0",
+          voiceInstructions: "Speak in a calm, warm, educated tone. Sound like a thoughtful conversational partner who genuinely cares. Use natural pacing with appropriate pauses.",
         });
       }
 
@@ -138,8 +148,9 @@ export async function registerRoutes(
           userId,
           name: "Pat",
           systemPrompt: DEFAULT_SYSTEM_PROMPT,
+          voiceId: "verse",
           voiceSpeed: "1.0",
-          voicePitch: "1.0",
+          voiceInstructions: "Speak in a calm, warm, educated tone. Sound like a thoughtful conversational partner who genuinely cares. Use natural pacing with appropriate pauses.",
         });
       }
 
@@ -166,6 +177,35 @@ export async function registerRoutes(
     } catch (error: any) {
       console.error("Error updating persona:", error);
       res.status(500).json({ error: "Failed to update persona" });
+    }
+  });
+
+  // Get available voices
+  app.get("/api/voices", (req, res) => {
+    res.json({ voices: getAvailableVoices() });
+  });
+
+  // Text-to-Speech endpoint
+  app.post("/api/tts", async (req, res) => {
+    try {
+      const { text, voice, speed, instructions } = ttsSchema.parse(req.body);
+      
+      const audioBuffer = await textToSpeech(text, {
+        voice: voice as OpenAIVoice,
+        speed,
+        instructions
+      });
+      
+      res.set({
+        'Content-Type': 'audio/mpeg',
+        'Content-Length': audioBuffer.length,
+        'Cache-Control': 'no-cache'
+      });
+      
+      res.send(audioBuffer);
+    } catch (error: any) {
+      console.error("TTS error:", error);
+      res.status(500).json({ error: error.message || "Failed to generate speech" });
     }
   });
 
