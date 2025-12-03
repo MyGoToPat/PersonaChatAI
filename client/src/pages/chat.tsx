@@ -6,7 +6,7 @@ import { AudioVisualizer } from '@/components/audio-visualizer';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Switch } from '@/components/ui/switch';
-import { Mic, MicOff, Settings, History, Volume2, X, AlertCircle, Loader2, Square, Zap, Globe } from 'lucide-react';
+import { Mic, MicOff, Settings, History, Volume2, VolumeX, X, AlertCircle, Loader2, Square, Zap, Globe, MessageSquarePlus } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'wouter';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -31,6 +31,7 @@ export default function Chat() {
   const [realtimeConnecting, setRealtimeConnecting] = useState(false);
   const [realtimeTranscript, setRealtimeTranscript] = useState("");
   const [searchingWeb, setSearchingWeb] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const realtimeClientRef = useRef<RealtimeVoiceClient | null>(null);
 
   // Load persona on mount
@@ -146,9 +147,49 @@ export default function Chat() {
   const handleRealtimeStop = () => {
     if (realtimeClientRef.current) {
       realtimeClientRef.current.interrupt();
+      realtimeClientRef.current.stopListening();
     }
     setRecording(false);
     setSpeaking(false);
+    setIsMuted(false);
+  };
+
+  const handleRealtimeMuteToggle = () => {
+    if (!realtimeClientRef.current) return;
+    
+    if (isMuted) {
+      realtimeClientRef.current.unmute();
+      setIsMuted(false);
+    } else {
+      realtimeClientRef.current.mute();
+      setIsMuted(true);
+    }
+  };
+
+  const handleNewChat = async () => {
+    // Clear all messages and start fresh
+    useStore.getState().clearHistory();
+    setRealtimeTranscript("");
+    setInputText("");
+    setInterimTranscript("");
+    setError(null);
+    
+    // If in realtime mode, disconnect and reconnect to get fresh session
+    if (realtimeMode && realtimeClientRef.current) {
+      realtimeClientRef.current.disconnect();
+      realtimeClientRef.current = null;
+      setRealtimeConnected(false);
+      setRecording(false);
+      setSpeaking(false);
+      setIsMuted(false);
+      
+      // Explicitly reconnect after a brief delay
+      setTimeout(() => {
+        if (realtimeMode) {
+          connectRealtime();
+        }
+      }, 100);
+    }
   };
 
   // Function to restart listening in continuous mode
@@ -545,7 +586,33 @@ export default function Chat() {
              />
           </form>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4">
+            {/* Mute button - only show in realtime mode when connected */}
+            <AnimatePresence>
+              {realtimeMode && realtimeConnected && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                >
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className={`h-14 w-14 rounded-full border-2 shadow-lg transition-all ${
+                      isMuted 
+                        ? 'border-yellow-500/50 bg-yellow-500/20 hover:bg-yellow-500/30 hover:border-yellow-500 text-yellow-500' 
+                        : 'border-white/20 bg-white/5 hover:bg-white/10 hover:border-white/30 text-white/70'
+                    }`}
+                    onClick={handleRealtimeMuteToggle}
+                    data-testid="button-mute"
+                    title={isMuted ? "Unmute microphone" : "Mute microphone"}
+                  >
+                    {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+                  </Button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             <Button
               size="lg"
               className={`h-20 w-20 rounded-full shadow-2xl transition-all duration-300 ${isRecording ? 'bg-destructive hover:bg-destructive/90 scale-110 animate-pulse' : 'bg-primary hover:bg-primary/90 hover:scale-105'}`}
@@ -566,22 +633,40 @@ export default function Chat() {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="h-16 w-16 rounded-full border-2 border-red-500/50 bg-red-500/10 hover:bg-red-500/20 hover:border-red-500 text-red-500 shadow-lg"
+                    className="h-14 w-14 rounded-full border-2 border-red-500/50 bg-red-500/10 hover:bg-red-500/20 hover:border-red-500 text-red-500 shadow-lg"
                     onClick={realtimeMode ? handleRealtimeStop : handleStop}
                     data-testid="button-stop"
+                    title="Stop conversation"
                   >
-                    <Square className="w-6 h-6 fill-current" />
+                    <Square className="w-5 h-5 fill-current" />
                   </Button>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
-          <p className="text-sm text-muted-foreground uppercase tracking-widest font-medium">
-            {realtimeMode 
-              ? (realtimeConnecting ? "Connecting..." : !realtimeConnected ? "Disconnected" : isRecording ? "Listening..." : isSpeaking ? "Speaking..." : "Ready - Tap to Speak")
-              : (isLoading ? "Processing..." : isRecording ? "Listening..." : isSpeaking ? "Speaking..." : continuousMode ? "Conversation Active" : "Tap to Speak")
-            }
-          </p>
+
+          {/* Status text and New Chat button */}
+          <div className="flex items-center gap-4">
+            <p className="text-sm text-muted-foreground uppercase tracking-widest font-medium">
+              {realtimeMode 
+                ? (realtimeConnecting ? "Connecting..." : !realtimeConnected ? "Disconnected" : isMuted ? "Muted" : isRecording ? "Listening..." : isSpeaking ? "Speaking..." : "Ready - Tap to Speak")
+                : (isLoading ? "Processing..." : isRecording ? "Listening..." : isSpeaking ? "Speaking..." : continuousMode ? "Conversation Active" : "Tap to Speak")
+              }
+            </p>
+            
+            {/* New Chat button */}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-muted-foreground hover:text-primary"
+              onClick={handleNewChat}
+              data-testid="button-new-chat"
+              title="Start new conversation"
+            >
+              <MessageSquarePlus className="w-4 h-4 mr-1" />
+              New Chat
+            </Button>
+          </div>
         </div>
       </main>
 

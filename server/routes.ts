@@ -99,6 +99,14 @@ export async function registerRoutes(
       }
     });
 
+    session.onResponseDone(() => {
+      if (clientWs.readyState === WebSocket.OPEN) {
+        clientWs.send(JSON.stringify({
+          type: 'response_done'
+        }));
+      }
+    });
+
     // Connect to OpenAI
     try {
       await session.connect();

@@ -15,12 +15,14 @@ export class RealtimeVoiceClient {
   private sourceNode: MediaStreamAudioSourceNode | null = null;
   private isListening = false;
   private isConnected = false;
+  private isMuted = false; // Mute pauses mic without ending conversation
   
   // Scheduled audio playback - chunks are scheduled on a continuous timeline
   // This eliminates gaps between chunks that occur with onended callbacks
   private nextPlayTime = 0;
   private isPlaying = false;
   private activeSources: AudioBufferSourceNode[] = [];
+  private hasActiveResponse = false; // Track if there's an active response for safe interrupt
 
   private onTranscriptCallback: TranscriptCallback | null = null;
   private onSpeakingCallback: SpeakingCallback | null = null;
@@ -94,11 +96,17 @@ export class RealtimeVoiceClient {
 
       switch (message.type) {
         case 'audio_delta':
+          this.hasActiveResponse = true;
           this.handleAudioDelta(message.data);
           break;
 
         case 'transcript_delta':
+          this.hasActiveResponse = true;
           this.onTranscriptCallback?.(message.data, message.isFinal || false);
+          break;
+
+        case 'response_done':
+          this.hasActiveResponse = false;
           break;
 
         case 'function_call':
@@ -226,7 +234,8 @@ export class RealtimeVoiceClient {
 
       // Handle audio data from worklet
       this.audioWorklet.port.onmessage = (event) => {
-        if (this.ws && this.isConnected && this.isListening) {
+        // Don't send audio when muted - this lets user silence their mic while Pat talks
+        if (this.ws && this.isConnected && this.isListening && !this.isMuted) {
           // Convert to base64
           const base64 = this.arrayBufferToBase64(event.data);
           this.ws.send(JSON.stringify({
@@ -292,12 +301,31 @@ export class RealtimeVoiceClient {
     this.isPlaying = false;
     this.onSpeakingCallback?.(false);
 
-    // Send interrupt to server
-    if (this.ws && this.isConnected) {
+    // Only send interrupt to server if there's an active response
+    // This prevents "no active response found" errors
+    if (this.ws && this.isConnected && this.hasActiveResponse) {
       this.ws.send(JSON.stringify({ type: 'interrupt' }));
+      this.hasActiveResponse = false;
     }
 
     console.log('[RealtimeVoice] Interrupted');
+  }
+
+  // Mute microphone without ending the conversation
+  // Use this when Pat is speaking to prevent noise from triggering VAD
+  mute(): void {
+    this.isMuted = true;
+    console.log('[RealtimeVoice] Microphone muted');
+  }
+
+  // Unmute microphone to resume sending audio
+  unmute(): void {
+    this.isMuted = false;
+    console.log('[RealtimeVoice] Microphone unmuted');
+  }
+
+  get muted(): boolean {
+    return this.isMuted;
   }
 
   sendTextMessage(text: string): void {

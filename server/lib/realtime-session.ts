@@ -16,6 +16,7 @@ export type TextDeltaCallback = (text: string, isFinal: boolean) => void;
 export type FunctionCallCallback = (call: ToolCall) => void;
 export type ErrorCallback = (error: string) => void;
 export type SessionReadyCallback = () => void;
+export type ResponseDoneCallback = () => void;
 
 export class RealtimeSession {
   private ws: WebSocket | null = null;
@@ -23,12 +24,14 @@ export class RealtimeSession {
   private isConnected = false;
   private pendingToolCalls: Map<string, ToolCall> = new Map();
   private audioStarted = false; // Track if we've started receiving audio (for logging)
+  private hasActiveResponse = false; // Track if there's an active response (for safe interrupt)
 
   private onAudioDeltaCallback: AudioDeltaCallback | null = null;
   private onTextDeltaCallback: TextDeltaCallback | null = null;
   private onFunctionCallCallback: FunctionCallCallback | null = null;
   private onErrorCallback: ErrorCallback | null = null;
   private onSessionReadyCallback: SessionReadyCallback | null = null;
+  private onResponseDoneCallback: ResponseDoneCallback | null = null;
 
   constructor(config: RealtimeSessionConfig = {}) {
     this.config = {
@@ -135,6 +138,7 @@ export class RealtimeSession {
 
         case 'response.audio.delta':
           if (event.delta) {
+            this.hasActiveResponse = true;
             // First audio chunk triggers this log - subsequent chunks are silent for performance
             if (!this.audioStarted) {
               console.log('[Realtime] First audio delta received - streaming voice response');
@@ -175,6 +179,8 @@ export class RealtimeSession {
 
         case 'response.done':
           console.log('[RealtimeSession] Response completed');
+          this.hasActiveResponse = false;
+          this.onResponseDoneCallback?.();
           break;
 
         case 'error':
@@ -299,12 +305,19 @@ export class RealtimeSession {
   interrupt(): void {
     if (!this.ws || !this.isConnected) return;
 
+    // Only send cancel if there's an active response to prevent "no active response" errors
+    if (!this.hasActiveResponse) {
+      console.log('[RealtimeSession] Interrupt called but no active response - skipping');
+      return;
+    }
+
     const event = {
       type: 'response.cancel'
     };
 
     console.log('[RealtimeSession] Cancelling current response (barge-in)');
     this.ws.send(JSON.stringify(event));
+    this.hasActiveResponse = false;
   }
 
   sendTextMessage(text: string): void {
@@ -357,6 +370,10 @@ export class RealtimeSession {
 
   onSessionReady(callback: SessionReadyCallback): void {
     this.onSessionReadyCallback = callback;
+  }
+
+  onResponseDone(callback: ResponseDoneCallback): void {
+    this.onResponseDoneCallback = callback;
   }
 
   get connected(): boolean {
