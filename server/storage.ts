@@ -84,8 +84,13 @@ export class DatabaseStorage implements IStorage {
 
   // Persona methods
   async getPersonaByUser(userId: string): Promise<PersonaSettings | undefined> {
-    const result = await db.select().from(personaSettings).where(eq(personaSettings.userId, userId));
-    return result[0];
+    try {
+      const result = await db.select().from(personaSettings).where(eq(personaSettings.userId, userId));
+      return (result && result.length > 0) ? result[0] : undefined;
+    } catch (error) {
+      console.error("Error in getPersonaByUser:", error);
+      return undefined;
+    }
   }
 
   async createPersona(persona: InsertPersonaSettings): Promise<PersonaSettings> {
@@ -94,11 +99,16 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updatePersona(id: number, persona: Partial<InsertPersonaSettings>): Promise<PersonaSettings | undefined> {
-    const result = await db.update(personaSettings)
-      .set({ ...persona, updatedAt: new Date() })
-      .where(eq(personaSettings.id, id))
-      .returning();
-    return result[0];
+    try {
+      const result = await db.update(personaSettings)
+        .set({ ...persona, updatedAt: new Date() })
+        .where(eq(personaSettings.id, id))
+        .returning();
+      return (result && result.length > 0) ? result[0] : undefined;
+    } catch (error) {
+      console.error("Error in updatePersona:", error);
+      return undefined;
+    }
   }
 }
 
