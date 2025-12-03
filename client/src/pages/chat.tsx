@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { useStore } from '@/lib/store';
+import { speak, startListening, stopListening, cancelSpeech, loadVoices } from '@/lib/voice';
 import { AudioVisualizer } from '@/components/audio-visualizer';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Mic, MicOff, Settings, History, Volume2, X } from 'lucide-react';
+import { Mic, MicOff, Settings, History, Volume2, X, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'wouter';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -11,10 +12,19 @@ import bgImage from '@assets/generated_images/background_texture_for_voice_inter
 import avatarImage from '@assets/generated_images/abstract_avatar_for_ai_voice_assistant.png';
 
 export default function Chat() {
-  const { messages, isRecording, isSpeaking, setRecording, processUserMessage, loadPersona, personaLoaded } = useStore();
+  const { messages, isRecording, isSpeaking, setRecording, setSpeaking, processUserMessage, loadPersona, personaLoaded } = useStore();
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [inputText, setInputText] = useState("");
+  const [interimTranscript, setInterimTranscript] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [hasGreeted, setHasGreeted] = useState(false);
+  const [voicesLoaded, setVoicesLoaded] = useState(false);
+
+  // Load voices on mount
+  useEffect(() => {
+    loadVoices().then(() => setVoicesLoaded(true));
+  }, []);
 
   // Load persona on mount
   useEffect(() => {
@@ -23,20 +33,92 @@ export default function Chat() {
     }
   }, [loadPersona, personaLoaded]);
 
+  // Greet user when app is ready
+  useEffect(() => {
+    if (personaLoaded && voicesLoaded && !hasGreeted) {
+      setHasGreeted(true);
+      const greeting = "Hello! I'm Pat. It's great to meet you. How can I help you today?";
+      
+      // Slight delay for smooth UX
+      setTimeout(() => {
+        setSpeaking(true);
+        speak(
+          greeting,
+          () => {}, // onStart
+          () => setSpeaking(false) // onEnd
+        );
+      }, 500);
+    }
+  }, [personaLoaded, voicesLoaded, hasGreeted, setSpeaking]);
+
+  // Scroll to bottom when messages update
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, transcriptOpen]);
 
+  // Speak new assistant messages
+  useEffect(() => {
+    if (messages.length > 0) {
+      const lastMessage = messages[messages.length - 1];
+      if (lastMessage.role === 'assistant' && !isSpeaking) {
+        setSpeaking(true);
+        speak(
+          lastMessage.content,
+          () => {}, // onStart
+          () => setSpeaking(false) // onEnd
+        );
+      }
+    }
+  }, [messages]);
+
   const handleToggleRecord = () => {
+    setError(null);
+    
     if (isRecording) {
+      // Stop recording
+      stopListening();
       setRecording(false);
-      if (inputText.trim()) {
-         handleSubmit();
+      
+      // Submit whatever text we have
+      const finalText = interimTranscript || inputText;
+      if (finalText.trim()) {
+        setInputText("");
+        setInterimTranscript("");
+        processUserMessage(finalText.trim());
       }
     } else {
-      setRecording(true);
+      // Start recording
+      cancelSpeech(); // Stop any ongoing speech
+      setSpeaking(false);
+      
+      const started = startListening(
+        (result) => {
+          setInterimTranscript(result.transcript);
+          if (result.isFinal) {
+            setInputText(result.transcript);
+          }
+        },
+        () => {
+          // On recognition end
+          setRecording(false);
+          const finalText = interimTranscript || inputText;
+          if (finalText.trim()) {
+            setInputText("");
+            setInterimTranscript("");
+            processUserMessage(finalText.trim());
+          }
+        },
+        (errorMsg) => {
+          setError(errorMsg);
+          setRecording(false);
+        }
+      );
+      
+      if (started) {
+        setRecording(true);
+      }
     }
   };
   
@@ -44,12 +126,18 @@ export default function Chat() {
     e?.preventDefault();
     if (!inputText.trim()) return;
     
+    cancelSpeech();
+    setSpeaking(false);
+    
     const text = inputText;
     setInputText("");
-    setRecording(false);
+    setInterimTranscript("");
     
     await processUserMessage(text);
   };
+
+  const displayText = isRecording && interimTranscript ? interimTranscript : 
+                      (messages.length > 0 ? messages[messages.length - 1].content : "");
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-background text-foreground font-sans">
@@ -65,7 +153,7 @@ export default function Chat() {
 
       <header className="relative z-20 flex justify-between items-center p-6">
         <div className="flex items-center gap-2">
-           <div className="w-3 h-3 rounded-full bg-primary animate-pulse" data-testid="status-indicator" />
+           <div className={`w-3 h-3 rounded-full transition-colors ${isSpeaking ? 'bg-primary animate-pulse' : 'bg-green-500'}`} data-testid="status-indicator" />
            <span className="font-display font-bold text-xl tracking-tight">PAT</span>
         </div>
         <div className="flex gap-4">
@@ -95,7 +183,7 @@ export default function Chat() {
             transition={{ duration: 1 }}
             className="relative w-64 h-64 mb-8"
           >
-            <div className={`absolute inset-0 rounded-full bg-primary/20 blur-3xl transition-all duration-1000 ${isSpeaking ? 'scale-125 opacity-70' : 'scale-100 opacity-30'}`} />
+            <div className={`absolute inset-0 rounded-full bg-primary/20 blur-3xl transition-all duration-1000 ${isSpeaking ? 'scale-125 opacity-70' : isRecording ? 'scale-110 opacity-50' : 'scale-100 opacity-30'}`} />
             
             <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-white/10 shadow-2xl ring-1 ring-primary/20">
               <img 
@@ -105,16 +193,30 @@ export default function Chat() {
               />
             </div>
 
-            {isSpeaking && (
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full glass-panel text-xs font-medium text-primary flex items-center gap-2"
-                data-testid="status-speaking"
-              >
-                <Volume2 className="w-3 h-3" /> Speaking
-              </motion.div>
-            )}
+            <AnimatePresence>
+              {isSpeaking && (
+                <motion.div 
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full glass-panel text-xs font-medium text-primary flex items-center gap-2"
+                  data-testid="status-speaking"
+                >
+                  <Volume2 className="w-3 h-3" /> Speaking
+                </motion.div>
+              )}
+              {isRecording && (
+                <motion.div 
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-destructive/20 border border-destructive/30 text-xs font-medium text-destructive flex items-center gap-2"
+                  data-testid="status-listening"
+                >
+                  <Mic className="w-3 h-3 animate-pulse" /> Listening...
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
 
           <div className="h-24 w-full max-w-md flex items-center justify-center">
@@ -124,22 +226,37 @@ export default function Chat() {
              />
           </div>
           
-          <div className="h-24 w-full max-w-2xl text-center flex items-center justify-center px-4">
+          <div className="min-h-24 w-full max-w-2xl text-center flex items-center justify-center px-4">
              <AnimatePresence mode="wait">
-               {messages.length > 0 && (
+               {displayText && (
                  <motion.p
-                   key={messages[messages.length - 1].id}
+                   key={isRecording ? 'transcript' : messages[messages.length - 1]?.id}
                    initial={{ opacity: 0, y: 10 }}
                    animate={{ opacity: 1, y: 0 }}
                    exit={{ opacity: 0, y: -10 }}
-                   className="text-lg md:text-2xl font-serif leading-relaxed text-foreground/90"
+                   className={`text-lg md:text-2xl font-serif leading-relaxed ${isRecording ? 'text-muted-foreground italic' : 'text-foreground/90'}`}
                    data-testid="text-latest-message"
                  >
-                   "{messages[messages.length - 1].content}"
+                   {isRecording ? `"${displayText}"` : `"${displayText}"`}
                  </motion.p>
                )}
              </AnimatePresence>
           </div>
+
+          {/* Error display */}
+          <AnimatePresence>
+            {error && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                className="flex items-center gap-2 px-4 py-2 bg-destructive/10 border border-destructive/20 rounded-lg text-sm text-destructive"
+              >
+                <AlertCircle className="w-4 h-4" />
+                {error}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         <div className="w-full max-w-xl flex flex-col items-center gap-6">
@@ -148,7 +265,7 @@ export default function Chat() {
                type="text"
                value={inputText}
                onChange={(e) => setInputText(e.target.value)}
-               placeholder="Type to simulate voice input..."
+               placeholder="Type a message or tap the mic to speak..."
                className="w-full bg-white/5 border border-white/10 rounded-full px-6 py-4 text-center text-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground/50"
                data-testid="input-message"
              />
@@ -156,14 +273,14 @@ export default function Chat() {
 
           <Button
             size="lg"
-            className={`h-20 w-20 rounded-full shadow-2xl transition-all duration-300 ${isRecording ? 'bg-destructive hover:bg-destructive/90 scale-110' : 'bg-primary hover:bg-primary/90 hover:scale-105'}`}
+            className={`h-20 w-20 rounded-full shadow-2xl transition-all duration-300 ${isRecording ? 'bg-destructive hover:bg-destructive/90 scale-110 animate-pulse' : 'bg-primary hover:bg-primary/90 hover:scale-105'}`}
             onClick={handleToggleRecord}
             data-testid="button-record"
           >
             {isRecording ? <MicOff className="w-8 h-8" /> : <Mic className="w-8 h-8" />}
           </Button>
           <p className="text-sm text-muted-foreground uppercase tracking-widest font-medium">
-            {isRecording ? "Listening..." : "Tap to Speak"}
+            {isRecording ? "Tap to stop" : "Tap to Speak"}
           </p>
         </div>
       </main>
@@ -194,6 +311,9 @@ export default function Chat() {
               
               <ScrollArea className="flex-1 p-6" ref={scrollRef}>
                 <div className="space-y-8">
+                  {messages.length === 0 && (
+                    <p className="text-center text-muted-foreground">No messages yet. Start a conversation!</p>
+                  )}
                   {messages.map((msg) => (
                     <div key={msg.id} className="space-y-2" data-testid={`message-${msg.id}`}>
                       <div className={`flex flex-col gap-1 ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
