@@ -8,6 +8,7 @@ import { Mic, MicOff, Settings, History, Volume2, X, AlertCircle, Loader2, Squar
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'wouter';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { analyzeTextForAnimation } from '@/lib/text-analyzer';
 import bgImage from '@assets/generated_images/background_texture_for_voice_interface.png';
 import avatarImage from '@assets/generated_images/abstract_avatar_for_ai_voice_assistant.png';
 
@@ -252,38 +253,48 @@ export default function Chat() {
             <motion.div 
               className="relative w-full h-full rounded-full overflow-hidden shadow-2xl"
               animate={
-                isSpeaking ? {
-                  borderWidth: [6, 12, 6],
-                  scale: [1, 1.02, 1],
-                } : isLoading ? {
+                isSpeaking && messages.length > 0 ? (() => {
+                  const lastMsg = messages[messages.length - 1];
+                  const analysis = analyzeTextForAnimation(lastMsg.content);
+                  return {
+                    borderWidth: [6, 6 + analysis.energy * 12, 6],
+                    scale: [1, 1 + analysis.energy * 0.05, 1],
+                    rotate: analysis.excitement ? [0, 2, -2, 0] : 0,
+                  };
+                })() : isLoading ? {
                   borderWidth: [6, 14, 6],
-                  scale: [1, 1.04, 0.96, 1]
+                  scale: [1, 1.04, 0.96, 1],
+                  rotate: [0, 1, -1, 0]
                 } : isRecording ? {
                   borderWidth: [6, 11, 6],
                   scale: [1, 1.03, 1],
-                  rotate: [0, 2, -2, 0]
+                  rotate: [0, 1, -1, 0]
                 } : {
                   borderWidth: [6, 8, 6],
                   scale: [1, 1.02, 1]
                 }
               }
               transition={
-                isSpeaking ? {
-                  duration: 0.4,
+                isSpeaking && messages.length > 0 ? (() => {
+                  const lastMsg = messages[messages.length - 1];
+                  const analysis = analyzeTextForAnimation(lastMsg.content);
+                  return {
+                    duration: 0.6 / analysis.rhythm,
+                    repeat: Infinity,
+                    repeatType: "loop" as const,
+                  };
+                })() : isLoading ? {
+                  duration: 1.5,
                   repeat: Infinity,
-                  repeatType: "loop",
-                } : isLoading ? {
-                  duration: 2,
-                  repeat: Infinity,
-                  repeatType: "loop",
+                  repeatType: "loop" as const,
                 } : isRecording ? {
                   duration: 1.2,
                   repeat: Infinity,
-                  repeatType: "loop",
+                  repeatType: "loop" as const,
                 } : {
                   duration: 3,
                   repeat: Infinity,
-                  repeatType: "loop",
+                  repeatType: "loop" as const,
                 }
               }
               style={{
@@ -338,7 +349,8 @@ export default function Chat() {
           <div className="h-24 w-full max-w-md flex items-center justify-center">
              <AudioVisualizer 
                isActive={isSpeaking || isRecording} 
-               mode={isSpeaking ? 'speaking' : isRecording ? 'listening' : 'idle'} 
+               mode={isSpeaking ? 'speaking' : isRecording ? 'listening' : 'idle'}
+               text={isSpeaking && messages.length > 0 ? messages[messages.length - 1].content : ''}
              />
           </div>
           
