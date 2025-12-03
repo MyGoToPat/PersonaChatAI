@@ -250,10 +250,44 @@ export default function Chat() {
             <div className={`absolute inset-0 rounded-full bg-primary/20 blur-3xl transition-all duration-1000 ${isSpeaking ? 'scale-125 opacity-70' : isRecording ? 'scale-110 opacity-50' : isLoading ? 'scale-105 opacity-40' : 'scale-100 opacity-30'}`} />
             
             <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-white/10 shadow-2xl ring-1 ring-primary/20">
-              <img 
+              <motion.img 
                 src={avatarImage} 
                 alt="Pat Avatar" 
                 className="w-full h-full object-cover opacity-90"
+                animate={
+                  isSpeaking ? {
+                    scale: [1, 1.05, 1],
+                    y: [0, -3, 0],
+                  } : isLoading ? {
+                    rotate: [0, 2, -2, 0],
+                    scale: [1, 1.02, 1],
+                    y: [0, -5, 0],
+                  } : isRecording ? {
+                    scale: [1, 1.03, 1],
+                    rotate: [0, 1, -1, 0],
+                  } : {
+                    y: [0, -2, 0],
+                  }
+                }
+                transition={
+                  isSpeaking ? {
+                    duration: 0.6,
+                    repeat: Infinity,
+                    repeatType: "loop",
+                  } : isLoading ? {
+                    duration: 2,
+                    repeat: Infinity,
+                    repeatType: "loop",
+                  } : isRecording ? {
+                    duration: 1.5,
+                    repeat: Infinity,
+                    repeatType: "loop",
+                  } : {
+                    duration: 3,
+                    repeat: Infinity,
+                    repeatType: "loop",
+                  }
+                }
               />
             </div>
 
