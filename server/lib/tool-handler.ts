@@ -1,5 +1,6 @@
 // Tool handler for routing OpenAI function calls to appropriate handlers
-import { searchWeb } from './web-search';
+// This is used by realtime-session.ts when OpenAI requests a tool call
+import { geminiWebSearch } from './web-search';
 
 export interface ToolCall {
   id: string;
@@ -12,6 +13,10 @@ export interface ToolResult {
   result: string;
 }
 
+/**
+ * Handle a tool call from OpenAI Realtime API
+ * Routes the call to the appropriate handler and returns the result
+ */
 export async function handleToolCall(call: ToolCall): Promise<ToolResult> {
   console.log(`[ToolHandler] Processing tool call: ${call.name}`);
   
@@ -30,17 +35,17 @@ export async function handleToolCall(call: ToolCall): Promise<ToolResult> {
       console.log('[ToolHandler] Executing web_search with query:', query);
       
       try {
-        const result = await searchWeb(query);
-        console.log('[ToolHandler] web_search completed, result length:', result.length);
+        const resultText = await geminiWebSearch(query);
+        console.log('[ToolHandler] web_search completed, result length:', resultText.length);
         return {
           name: 'web_search',
-          result: result || 'No results found for this search query.'
+          result: resultText
         };
-      } catch (error: any) {
-        console.error('[ToolHandler] web_search failed:', error);
+      } catch (err: any) {
+        console.error('[ToolHandler] web_search failed:', err);
         return {
           name: 'web_search',
-          result: `I couldn't complete the web search right now. Error: ${error.message || 'Unknown error'}`
+          result: 'I had trouble reaching the internet just now. Please try again in a moment.'
         };
       }
     }

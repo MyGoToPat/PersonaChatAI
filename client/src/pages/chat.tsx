@@ -69,11 +69,18 @@ export default function Chat() {
     try {
       const client = new RealtimeVoiceClient();
       
+      // Realtime transcript callback - this is Pat's live caption during voice response
+      // We accumulate text as it streams in; it persists until user starts new turn
       client.onTranscript((text, isFinal) => {
-        setRealtimeTranscript(text);
-        if (isFinal) {
-          setRealtimeTranscript("");
-        }
+        setRealtimeTranscript(prev => {
+          // Append new text to accumulated transcript
+          if (isFinal) {
+            // On final, replace with complete transcript
+            return text;
+          }
+          // For deltas, just use the latest text (OpenAI sends cumulative)
+          return text;
+        });
       });
       
       client.onSpeaking((speaking) => {
@@ -126,6 +133,8 @@ export default function Chat() {
       setRecording(false);
     } else {
       try {
+        // Clear previous transcript when user starts new turn
+        setRealtimeTranscript("");
         await realtimeClientRef.current.startListening();
         setRecording(true);
       } catch (err: any) {
@@ -181,10 +190,14 @@ export default function Chat() {
     }
   }, [continuousMode, isLoading, setRecording]);
 
-  // Speak new assistant messages
+  // Speak new assistant messages - ONLY in classic mode
+  // In realtime mode, Pat's voice comes directly from OpenAI Realtime API audio stream
   const lastSpokenMessageRef = useRef<number | null>(null);
   
   useEffect(() => {
+    // Skip classic TTS when in realtime mode - audio comes from OpenAI Realtime stream
+    if (realtimeMode) return;
+    
     if (messages.length > 0 && persona) {
       const lastMessage = messages[messages.length - 1];
       if (lastMessage.role === 'assistant' && lastMessage.id !== lastSpokenMessageRef.current) {
@@ -212,7 +225,7 @@ export default function Chat() {
         });
       }
     }
-  }, [messages, persona, setSpeaking, continuousMode, restartListening]);
+  }, [messages, persona, setSpeaking, continuousMode, restartListening, realtimeMode]);
 
   const handleToggleRecord = () => {
     setError(null);

@@ -15,9 +15,12 @@ export class RealtimeVoiceClient {
   private sourceNode: MediaStreamAudioSourceNode | null = null;
   private isListening = false;
   private isConnected = false;
-  private audioQueue: ArrayBuffer[] = [];
+  
+  // Scheduled audio playback - chunks are scheduled on a continuous timeline
+  // This eliminates gaps between chunks that occur with onended callbacks
+  private nextPlayTime = 0;
   private isPlaying = false;
-  private currentSource: AudioBufferSourceNode | null = null;
+  private activeSources: AudioBufferSourceNode[] = [];
 
   private onTranscriptCallback: TranscriptCallback | null = null;
   private onSpeakingCallback: SpeakingCallback | null = null;
@@ -127,25 +130,14 @@ export class RealtimeVoiceClient {
       bytes[i] = binaryString.charCodeAt(i);
     }
 
-    // Queue audio for playback
-    this.audioQueue.push(bytes.buffer);
-    
-    if (!this.isPlaying) {
-      this.onSpeakingCallback?.(true);
-      this.playNextChunk();
-    }
+    // Schedule this chunk for immediate playback on the audio timeline
+    this.scheduleAudioChunk(bytes.buffer);
   }
 
-  private async playNextChunk(): Promise<void> {
-    if (!this.audioContext || this.audioQueue.length === 0) {
-      this.isPlaying = false;
-      this.onSpeakingCallback?.(false);
-      return;
-    }
-
-    this.isPlaying = true;
-
-    const chunk = this.audioQueue.shift()!;
+  // Schedule audio chunk on a continuous timeline for gapless playback
+  // Each chunk is scheduled right after the previous one ends
+  private scheduleAudioChunk(chunk: ArrayBuffer): void {
+    if (!this.audioContext) return;
 
     try {
       // Convert PCM16 to Float32
@@ -155,27 +147,55 @@ export class RealtimeVoiceClient {
         float32[i] = pcm16[i] / 32768;
       }
 
-      // Create audio buffer
+      // Create audio buffer at 24kHz (matching OpenAI Realtime output)
       const audioBuffer = this.audioContext.createBuffer(1, float32.length, 24000);
       audioBuffer.copyToChannel(float32, 0);
 
-      // Play audio
+      // Create source node
       const source = this.audioContext.createBufferSource();
       source.buffer = audioBuffer;
       source.connect(this.audioContext.destination);
+
+      // Get current time
+      const currentTime = this.audioContext.currentTime;
       
-      this.currentSource = source;
+      // If this is the first chunk or we've fallen behind, reset the timeline
+      if (!this.isPlaying || this.nextPlayTime < currentTime) {
+        this.nextPlayTime = currentTime;
+        if (!this.isPlaying) {
+          this.isPlaying = true;
+          this.onSpeakingCallback?.(true);
+          console.log('[RealtimeVoice] First audio chunk - starting playback');
+        }
+      }
 
+      // Schedule this buffer to play right after the previous one
+      source.start(this.nextPlayTime);
+      
+      // Update next play time for the following chunk
+      this.nextPlayTime += audioBuffer.duration;
+
+      // Track active sources so we can stop them on interrupt
+      this.activeSources.push(source);
+      
+      // Clean up source when done
       source.onended = () => {
-        this.currentSource = null;
-        // Play next chunk
-        this.playNextChunk();
+        const idx = this.activeSources.indexOf(source);
+        if (idx > -1) this.activeSources.splice(idx, 1);
+        
+        // If no more scheduled audio, mark as not playing
+        if (this.activeSources.length === 0 && this.audioContext) {
+          // Small delay to check if more chunks are coming
+          setTimeout(() => {
+            if (this.activeSources.length === 0) {
+              this.isPlaying = false;
+              this.onSpeakingCallback?.(false);
+            }
+          }, 100);
+        }
       };
-
-      source.start();
     } catch (error) {
-      console.error('[RealtimeVoice] Error playing audio chunk:', error);
-      this.playNextChunk();
+      console.error('[RealtimeVoice] Error scheduling audio chunk:', error);
     }
   }
 
@@ -259,14 +279,16 @@ export class RealtimeVoiceClient {
   }
 
   interrupt(): void {
-    // Stop any playing audio
-    if (this.currentSource) {
-      this.currentSource.stop();
-      this.currentSource = null;
+    // Stop all scheduled audio sources
+    for (const source of this.activeSources) {
+      try {
+        source.stop();
+      } catch (e) {
+        // Source may have already ended
+      }
     }
-
-    // Clear audio queue
-    this.audioQueue = [];
+    this.activeSources = [];
+    this.nextPlayTime = 0;
     this.isPlaying = false;
     this.onSpeakingCallback?.(false);
 
@@ -312,12 +334,16 @@ export class RealtimeVoiceClient {
       this.mediaStream = null;
     }
 
-    if (this.currentSource) {
-      this.currentSource.stop();
-      this.currentSource = null;
+    // Stop all scheduled audio sources
+    for (const source of this.activeSources) {
+      try {
+        source.stop();
+      } catch (e) {
+        // Source may have already ended
+      }
     }
-
-    this.audioQueue = [];
+    this.activeSources = [];
+    this.nextPlayTime = 0;
     this.isListening = false;
     this.isPlaying = false;
   }

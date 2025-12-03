@@ -22,6 +22,7 @@ export class RealtimeSession {
   private config: RealtimeSessionConfig;
   private isConnected = false;
   private pendingToolCalls: Map<string, ToolCall> = new Map();
+  private audioStarted = false; // Track if we've started receiving audio (for logging)
 
   private onAudioDeltaCallback: AudioDeltaCallback | null = null;
   private onTextDeltaCallback: TextDeltaCallback | null = null;
@@ -81,22 +82,28 @@ export class RealtimeSession {
   private configureSession(): void {
     if (!this.ws || !this.isConnected) return;
 
+    // Configure OpenAI Realtime session
+    // Audio format: PCM16 at 24kHz mono (OpenAI's default for Realtime API)
+    // Client AudioContext is created at 24kHz to match
     const sessionConfig = {
       type: 'session.update',
       session: {
         modalities: ['audio', 'text'],
         voice: this.config.voice,
         instructions: this.config.systemPrompt,
+        // PCM16 format: 16-bit signed integers, 24kHz, mono
         input_audio_format: 'pcm16',
         output_audio_format: 'pcm16',
         input_audio_transcription: {
           model: 'whisper-1'
         },
+        // Voice Activity Detection config - lower silence_duration_ms for faster response start
+        // 300ms silence triggers response (reduced from 500ms for snappier conversation)
         turn_detection: {
           type: 'server_vad',
           threshold: 0.5,
           prefix_padding_ms: 300,
-          silence_duration_ms: 500
+          silence_duration_ms: 300
         },
         tools: OPENAI_TOOLS.map(tool => ({
           type: tool.type,
@@ -128,6 +135,11 @@ export class RealtimeSession {
 
         case 'response.audio.delta':
           if (event.delta) {
+            // First audio chunk triggers this log - subsequent chunks are silent for performance
+            if (!this.audioStarted) {
+              console.log('[Realtime] First audio delta received - streaming voice response');
+              this.audioStarted = true;
+            }
             this.onAudioDeltaCallback?.(event.delta);
           }
           break;
@@ -183,6 +195,10 @@ export class RealtimeSession {
           break;
 
         case 'response.created':
+          // Reset audio tracking for new response
+          this.audioStarted = false;
+          break;
+          
         case 'response.output_item.added':
         case 'response.content_part.added':
         case 'response.content_part.done':
@@ -201,12 +217,14 @@ export class RealtimeSession {
     }
   }
 
+  // Handle function calls from OpenAI - routes to tool-handler.ts
+  // This is how OpenAI requests web_search via Gemini
   private async handleFunctionCall(event: any): Promise<void> {
     const callId = event.call_id;
     const name = event.name;
     const args = event.arguments;
 
-    console.log(`[RealtimeSession] Function call: ${name}(${args})`);
+    console.log(`[Realtime] Tool call received: ${name}(${args})`);
 
     const toolCall: ToolCall = {
       id: callId,
@@ -214,14 +232,15 @@ export class RealtimeSession {
       arguments: args
     };
 
+    // Notify frontend that a tool is being called
     this.onFunctionCallCallback?.(toolCall);
 
     try {
       const result = await handleToolCall(toolCall);
-      console.log(`[RealtimeSession] Tool result for ${name}:`, result.result.substring(0, 100) + '...');
+      console.log(`[Realtime] Tool call completed: ${name} - sending result to OpenAI`);
       this.sendToolResult(callId, result.result);
     } catch (error: any) {
-      console.error(`[RealtimeSession] Tool execution failed for ${name}:`, error);
+      console.error(`[Realtime] Tool execution failed for ${name}:`, error);
       this.sendToolResult(callId, `Tool execution failed: ${error.message}`);
     }
   }

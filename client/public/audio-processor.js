@@ -1,10 +1,18 @@
 // AudioWorklet processor for capturing microphone audio as PCM16
 // This runs in a separate audio thread for low-latency processing
+//
+// AUDIO FORMAT NOTES:
+// - Browser typically provides audio at 48kHz, but AudioContext is created at 24kHz
+// - The AudioContext resamples automatically when sampleRate is set to 24000
+// - We output PCM16 frames (Int16Array) which match OpenAI Realtime API's pcm16 format
+// - OpenAI expects 24kHz mono PCM16 audio
+// - Buffer size of 2400 samples = 100ms at 24kHz
 
 class AudioCaptureProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
-    this.bufferSize = 2400; // 100ms at 24000Hz sample rate
+    // 100ms chunks at 24kHz sample rate (matches OpenAI Realtime API expectation)
+    this.bufferSize = 2400;
     this.buffer = new Float32Array(this.bufferSize);
     this.bufferIndex = 0;
   }

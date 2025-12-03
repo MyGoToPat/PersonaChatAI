@@ -1,59 +1,67 @@
 // Web search integration using Gemini for internet access
+// This is the ONLY web search function - called by tool-handler.ts when OpenAI requests web_search
 
-export async function searchWeb(query: string): Promise<string> {
+/**
+ * Perform a web search using Gemini's Google Search integration
+ * @param query - The search query to execute
+ * @returns The search results as a formatted string
+ * @throws Error if GEMINI_API_KEY is missing or if the API call fails
+ */
+export async function geminiWebSearch(query: string): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY;
   
   if (!apiKey) {
-    console.warn('GEMINI_API_KEY not set - web search unavailable');
-    return '';
+    throw new Error('GEMINI_API_KEY is not set - web search unavailable');
   }
 
   console.log('[WebSearch] Searching for:', query);
 
-  try {
-    const requestBody = {
-      contents: [{
-        parts: [{
-          text: `Search the web for current information about: "${query}". Provide a brief summary of the most relevant, current information.`
-        }],
-        role: 'user'
+  const requestBody = {
+    contents: [{
+      parts: [{
+        text: `Search the web for current information about: "${query}". Provide a brief summary of the most relevant, current information.`
       }],
-      tools: [{
-        google_search: {}
-      }],
-      system_instruction: {
-        parts: [{
-          text: 'You are a web search assistant. When asked to search for information, use the Google Search tool to find current, accurate information from the web.'
-        }]
-      }
-    };
-
-    const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + apiKey, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(requestBody)
-    });
-
-    if (!response.ok) {
-      const error = await response.json();
-      console.error('[WebSearch] Gemini API error:', JSON.stringify(error, null, 2));
-      return '';
+      role: 'user'
+    }],
+    tools: [{
+      google_search: {}
+    }],
+    system_instruction: {
+      parts: [{
+        text: 'You are a web search assistant. When asked to search for information, use the Google Search tool to find current, accurate information from the web.'
+      }]
     }
+  };
 
-    const data = await response.json();
-    console.log('[WebSearch] Response received, candidates:', data.candidates?.length || 0);
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (text) {
-      console.log('[WebSearch] Got result:', text.substring(0, 100) + '...');
-    }
-    return text || '';
-  } catch (error) {
-    console.error('[WebSearch] Error:', error);
-    return '';
+  const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + apiKey, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(requestBody)
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    console.error('[WebSearch] Gemini API error:', JSON.stringify(errorData, null, 2));
+    throw new Error(`Gemini API returned ${response.status}: ${errorData?.error?.message || 'Unknown error'}`);
   }
+
+  const data = await response.json();
+  console.log('[WebSearch] Response received, candidates:', data.candidates?.length || 0);
+  
+  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  
+  if (!text) {
+    throw new Error('Gemini returned empty response');
+  }
+  
+  console.log('[WebSearch] Got result:', text.substring(0, 100) + '...');
+  return text;
 }
+
+// Alias for backward compatibility with classic mode
+export const searchWeb = geminiWebSearch;
 
 export function needsInternetAccess(userInput: string): boolean {
   const internetKeywords = [
