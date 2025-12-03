@@ -1,10 +1,10 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { useStore } from '@/lib/store';
 import { speak, startListening, stopListening, cancelSpeech, getFinalTranscript } from '@/lib/voice';
 import { AudioVisualizer } from '@/components/audio-visualizer';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Mic, MicOff, Settings, History, Volume2, X, AlertCircle, Loader2 } from 'lucide-react';
+import { Mic, MicOff, Settings, History, Volume2, X, AlertCircle, Loader2, Square } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'wouter';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -19,6 +19,8 @@ export default function Chat() {
   const [interimTranscript, setInterimTranscript] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [continuousMode, setContinuousMode] = useState(false);
+  const stoppedRef = useRef(false);
 
   // Load persona on mount
   useEffect(() => {
@@ -33,6 +35,45 @@ export default function Chat() {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, transcriptOpen]);
+
+  // Function to restart listening in continuous mode
+  const restartListening = useCallback(() => {
+    if (stoppedRef.current || isLoading) return;
+    
+    setError(null);
+    const started = startListening(
+      (result) => {
+        setInterimTranscript(result.transcript);
+        if (result.isFinal) {
+          setInputText(result.transcript);
+        }
+      },
+      () => {
+        setRecording(false);
+        const finalText = getFinalTranscript();
+        if (finalText && !stoppedRef.current) {
+          setInputText("");
+          setInterimTranscript("");
+          handleSendMessage(finalText);
+        }
+      },
+      (errorMsg) => {
+        if (errorMsg.includes('No speech detected')) {
+          // Auto-restart on no-speech in continuous mode
+          if (continuousMode && !stoppedRef.current) {
+            setTimeout(() => restartListening(), 500);
+          }
+        } else {
+          setError(errorMsg);
+        }
+        setRecording(false);
+      }
+    );
+    
+    if (started) {
+      setRecording(true);
+    }
+  }, [continuousMode, isLoading, setRecording]);
 
   // Speak new assistant messages
   const lastSpokenMessageRef = useRef<number | null>(null);
@@ -52,17 +93,24 @@ export default function Chat() {
             instructions: persona.voiceInstructions
           },
           () => {}, // onStart
-          () => setSpeaking(false) // onEnd
+          () => {
+            setSpeaking(false);
+            // Auto-listen after speaking if in continuous mode and not stopped
+            if (continuousMode && !stoppedRef.current) {
+              setTimeout(() => restartListening(), 300);
+            }
+          }
         ).catch(error => {
           console.error('Speech failed:', error);
           setSpeaking(false);
         });
       }
     }
-  }, [messages, persona, setSpeaking]);
+  }, [messages, persona, setSpeaking, continuousMode, restartListening]);
 
   const handleToggleRecord = () => {
     setError(null);
+    stoppedRef.current = false;
     
     if (isRecording) {
       // Stop recording
@@ -77,9 +125,10 @@ export default function Chat() {
         handleSendMessage(finalText.trim());
       }
     } else {
-      // Start recording
-      cancelSpeech(); // Stop any ongoing speech
+      // Start recording and enable continuous mode
+      cancelSpeech();
       setSpeaking(false);
+      setContinuousMode(true);
       
       const started = startListening(
         (result) => {
@@ -89,17 +138,23 @@ export default function Chat() {
           }
         },
         () => {
-          // On recognition end - use the final transcript captured during recognition
           setRecording(false);
           const finalText = getFinalTranscript();
-          if (finalText) {
+          if (finalText && !stoppedRef.current) {
             setInputText("");
             setInterimTranscript("");
             handleSendMessage(finalText);
           }
         },
         (errorMsg) => {
-          setError(errorMsg);
+          if (errorMsg.includes('No speech detected')) {
+            // Auto-restart on no-speech in continuous mode
+            if (continuousMode && !stoppedRef.current) {
+              setTimeout(() => restartListening(), 500);
+            }
+          } else {
+            setError(errorMsg);
+          }
           setRecording(false);
         }
       );
@@ -108,6 +163,17 @@ export default function Chat() {
         setRecording(true);
       }
     }
+  };
+  
+  const handleStop = () => {
+    stoppedRef.current = true;
+    setContinuousMode(false);
+    cancelSpeech();
+    stopListening();
+    setSpeaking(false);
+    setRecording(false);
+    setInterimTranscript("");
+    setError(null);
   };
   
   const handleSendMessage = async (text: string) => {
@@ -281,17 +347,39 @@ export default function Chat() {
              />
           </form>
 
-          <Button
-            size="lg"
-            className={`h-20 w-20 rounded-full shadow-2xl transition-all duration-300 ${isRecording ? 'bg-destructive hover:bg-destructive/90 scale-110 animate-pulse' : 'bg-primary hover:bg-primary/90 hover:scale-105'}`}
-            onClick={handleToggleRecord}
-            disabled={isLoading}
-            data-testid="button-record"
-          >
-            {isRecording ? <MicOff className="w-8 h-8" /> : <Mic className="w-8 h-8" />}
-          </Button>
+          <div className="flex items-center gap-6">
+            <Button
+              size="lg"
+              className={`h-20 w-20 rounded-full shadow-2xl transition-all duration-300 ${isRecording ? 'bg-destructive hover:bg-destructive/90 scale-110 animate-pulse' : 'bg-primary hover:bg-primary/90 hover:scale-105'}`}
+              onClick={handleToggleRecord}
+              disabled={isLoading}
+              data-testid="button-record"
+            >
+              {isRecording ? <MicOff className="w-8 h-8" /> : <Mic className="w-8 h-8" />}
+            </Button>
+            
+            <AnimatePresence>
+              {(isSpeaking || isRecording || isLoading || continuousMode) && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                >
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="h-16 w-16 rounded-full border-2 border-red-500/50 bg-red-500/10 hover:bg-red-500/20 hover:border-red-500 text-red-500 shadow-lg"
+                    onClick={handleStop}
+                    data-testid="button-stop"
+                  >
+                    <Square className="w-6 h-6 fill-current" />
+                  </Button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
           <p className="text-sm text-muted-foreground uppercase tracking-widest font-medium">
-            {isLoading ? "Processing..." : isRecording ? "Tap to stop" : "Tap to Speak"}
+            {isLoading ? "Processing..." : isRecording ? "Listening..." : isSpeaking ? "Speaking..." : continuousMode ? "Conversation Active" : "Tap to Speak"}
           </p>
         </div>
       </main>
