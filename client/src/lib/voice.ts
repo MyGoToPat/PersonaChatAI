@@ -65,6 +65,7 @@ interface SpeechRecognitionResult {
 type SpeechRecognitionCallback = (result: SpeechRecognitionResult) => void;
 
 let recognition: any = null;
+let finalTranscript = '';
 
 export function startListening(
   onResult: SpeechRecognitionCallback,
@@ -79,17 +80,29 @@ export function startListening(
   }
 
   try {
+    finalTranscript = '';
     recognition = new SpeechRecognition();
     recognition.continuous = false;
     recognition.interimResults = true;
     recognition.lang = 'en-US';
 
     recognition.onresult = (event: any) => {
-      const last = event.results.length - 1;
-      const transcript = event.results[last][0].transcript;
-      const isFinal = event.results[last].isFinal;
+      let interimTranscript = '';
       
-      onResult({ transcript, isFinal });
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+        
+        if (event.results[i].isFinal) {
+          finalTranscript += transcript + ' ';
+        } else {
+          interimTranscript += transcript;
+        }
+      }
+      
+      onResult({ 
+        transcript: finalTranscript + interimTranscript,
+        isFinal: event.results[event.results.length - 1]?.isFinal || false
+      });
     };
 
     recognition.onerror = (event: any) => {
@@ -116,6 +129,10 @@ export function startListening(
     onError?.('Failed to start speech recognition. Please try again.');
     return false;
   }
+}
+
+export function getFinalTranscript(): string {
+  return finalTranscript.trim();
 }
 
 export function stopListening(): void {

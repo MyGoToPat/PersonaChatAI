@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useStore } from '@/lib/store';
-import { speak, startListening, stopListening, cancelSpeech } from '@/lib/voice';
+import { speak, startListening, stopListening, cancelSpeech, getFinalTranscript } from '@/lib/voice';
 import { AudioVisualizer } from '@/components/audio-visualizer';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -118,13 +118,13 @@ export default function Chat() {
           }
         },
         () => {
-          // On recognition end
+          // On recognition end - use the final transcript captured during recognition
           setRecording(false);
-          const finalText = interimTranscript || inputText;
-          if (finalText.trim()) {
+          const finalText = getFinalTranscript();
+          if (finalText) {
             setInputText("");
             setInterimTranscript("");
-            handleSendMessage(finalText.trim());
+            handleSendMessage(finalText);
           }
         },
         (errorMsg) => {
