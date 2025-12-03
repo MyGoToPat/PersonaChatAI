@@ -67,7 +67,8 @@ export class DatabaseStorage implements IStorage {
     const result = await db.insert(conversations).values(conversation).returning();
     // Neon HTTP driver may not return results, so fetch if needed
     if (!result || result.length === 0) {
-      const fetched = await db.select().from(conversations).where(eq(conversations.userId, conversation.userId)).limit(1);
+      const userId = conversation.userId || "default_user";
+      const fetched = await db.select().from(conversations).where(eq(conversations.userId, userId)).limit(1);
       if (fetched && fetched.length > 0) {
         return fetched[0];
       }
@@ -77,7 +78,8 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getConversationsByUser(userId: string): Promise<Conversation[]> {
-    return db.select().from(conversations).where(eq(conversations.userId, userId));
+    const result = await db.select().from(conversations).where(eq(conversations.userId, userId));
+    return result || [];
   }
 
   // Message methods
@@ -95,7 +97,13 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getMessagesByConversation(conversationId: number): Promise<Message[]> {
-    return db.select().from(messages).where(eq(messages.conversationId, conversationId));
+    try {
+      const result = await db.select().from(messages).where(eq(messages.conversationId, conversationId));
+      return result || [];
+    } catch (error) {
+      console.error("Error in getMessagesByConversation:", error);
+      return [];
+    }
   }
 
   // Persona methods
@@ -113,7 +121,8 @@ export class DatabaseStorage implements IStorage {
     const result = await db.insert(personaSettings).values(persona).returning();
     // Neon HTTP driver may not return results, so fetch if needed
     if (!result || result.length === 0) {
-      const fetched = await db.select().from(personaSettings).where(eq(personaSettings.userId, persona.userId));
+      const userId = persona.userId || "default_user";
+      const fetched = await db.select().from(personaSettings).where(eq(personaSettings.userId, userId));
       if (fetched && fetched.length > 0) {
         return fetched[0];
       }
