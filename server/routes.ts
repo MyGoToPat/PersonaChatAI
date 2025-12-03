@@ -1,16 +1,172 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
+import { type Server } from "http";
 import { storage } from "./storage";
+import { brainProcess, DEFAULT_SYSTEM_PROMPT } from "./lib/brain";
+import { directorProcess } from "./lib/director";
+import { actorProcess } from "./lib/actor";
+import { z } from "zod";
+
+// Request schemas
+const processMessageSchema = z.object({
+  text: z.string(),
+  conversationId: z.number().optional(),
+});
+
+const updatePersonaSchema = z.object({
+  name: z.string().optional(),
+  systemPrompt: z.string().optional(),
+  voiceSpeed: z.string().optional(),
+  voicePitch: z.string().optional(),
+});
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  
+  // Health check
+  app.get("/api/health", (req, res) => {
+    res.json({ status: "ok" });
+  });
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  // Process user message through Brain → Director → Actor pipeline
+  app.post("/api/message", async (req, res) => {
+    try {
+      const { text, conversationId } = processMessageSchema.parse(req.body);
+      const userId = "default_user"; // In production, get from auth session
+
+      // Get or create conversation
+      let convId = conversationId;
+      if (!convId) {
+        const newConv = await storage.createConversation({
+          userId,
+          title: text.substring(0, 50)
+        });
+        convId = newConv.id;
+      }
+
+      // Get conversation history (last 10 messages for context)
+      const history = await storage.getMessagesByConversation(convId);
+      const recentHistory = history.slice(-10).map(msg => ({
+        role: msg.role,
+        content: msg.content
+      }));
+
+      // Get persona settings
+      let persona = await storage.getPersonaByUser(userId);
+      if (!persona) {
+        // Create default persona
+        persona = await storage.createPersona({
+          userId,
+          name: "Pat",
+          systemPrompt: DEFAULT_SYSTEM_PROMPT,
+          voiceSpeed: "1.0",
+          voicePitch: "1.0",
+        });
+      }
+
+      // Save user message
+      await storage.createMessage({
+        conversationId: convId,
+        role: "user",
+        content: text,
+        directorOutput: null,
+        ssml: null,
+      });
+
+      // 1. BRAIN: Generate response using OpenAI
+      const brainResponse = await brainProcess(text, persona.systemPrompt, recentHistory);
+
+      // 2. DIRECTOR: Apply prosody structure
+      const directorOutput = directorProcess(brainResponse, convId);
+
+      // 3. ACTOR: Convert to SSML
+      const ssml = actorProcess(directorOutput);
+
+      // Save assistant message with full pipeline data
+      const assistantMessage = await storage.createMessage({
+        conversationId: convId,
+        role: "assistant",
+        content: brainResponse,
+        directorOutput: directorOutput as any,
+        ssml,
+      });
+
+      res.json({
+        conversationId: convId,
+        message: {
+          id: assistantMessage.id,
+          role: assistantMessage.role,
+          content: assistantMessage.content,
+          directorOutput: assistantMessage.directorOutput,
+          ssml: assistantMessage.ssml,
+          timestamp: assistantMessage.timestamp,
+        }
+      });
+    } catch (error: any) {
+      console.error("Error processing message:", error);
+      res.status(500).json({ 
+        error: error.message || "Failed to process message",
+        details: error.toString()
+      });
+    }
+  });
+
+  // Get conversation history
+  app.get("/api/conversation/:id", async (req, res) => {
+    try {
+      const conversationId = parseInt(req.params.id);
+      const messages = await storage.getMessagesByConversation(conversationId);
+      
+      res.json({ messages });
+    } catch (error: any) {
+      console.error("Error fetching conversation:", error);
+      res.status(500).json({ error: "Failed to fetch conversation" });
+    }
+  });
+
+  // Get persona settings
+  app.get("/api/persona", async (req, res) => {
+    try {
+      const userId = "default_user"; // In production, get from auth
+      let persona = await storage.getPersonaByUser(userId);
+      
+      if (!persona) {
+        // Create default persona
+        persona = await storage.createPersona({
+          userId,
+          name: "Pat",
+          systemPrompt: DEFAULT_SYSTEM_PROMPT,
+          voiceSpeed: "1.0",
+          voicePitch: "1.0",
+        });
+      }
+
+      res.json({ persona });
+    } catch (error: any) {
+      console.error("Error fetching persona:", error);
+      res.status(500).json({ error: "Failed to fetch persona" });
+    }
+  });
+
+  // Update persona settings
+  app.patch("/api/persona/:id", async (req, res) => {
+    try {
+      const personaId = parseInt(req.params.id);
+      const updates = updatePersonaSchema.parse(req.body);
+      
+      const updatedPersona = await storage.updatePersona(personaId, updates);
+      
+      if (!updatedPersona) {
+        return res.status(404).json({ error: "Persona not found" });
+      }
+
+      res.json({ persona: updatedPersona });
+    } catch (error: any) {
+      console.error("Error updating persona:", error);
+      res.status(500).json({ error: "Failed to update persona" });
+    }
+  });
 
   return httpServer;
 }
