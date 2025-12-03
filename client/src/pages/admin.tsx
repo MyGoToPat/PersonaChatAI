@@ -19,7 +19,6 @@ export default function Admin() {
     defaultValues: persona
   });
 
-  // Update form when store changes (if accessed directly)
   useEffect(() => {
     Object.entries(persona).forEach(([key, value]) => {
       setValue(key as any, value);
@@ -29,8 +28,8 @@ export default function Admin() {
   const onSubmit = (data: any) => {
     updatePersona(data);
     toast({
-      title: "Persona Updated",
-      description: "Pat's personality settings have been saved.",
+      title: "Brain Updated",
+      description: "Pat's system prompt and voice settings have been saved.",
     });
   };
 
@@ -38,7 +37,6 @@ export default function Admin() {
     <div className="min-h-screen bg-background text-foreground p-6 md:p-12 font-sans">
       <div className="max-w-4xl mx-auto space-y-8">
         
-        {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link href="/">
@@ -47,86 +45,54 @@ export default function Admin() {
               </Button>
             </Link>
             <div>
-              <h1 className="text-3xl font-display font-bold text-foreground">Admin Console</h1>
-              <p className="text-muted-foreground">Configure Pat's identity and voice behavior</p>
+              <h1 className="text-3xl font-display font-bold text-foreground">Pat Admin Console</h1>
+              <p className="text-muted-foreground">Configure the Brain, Director, and Actor parameters.</p>
             </div>
           </div>
-          <Button onClick={handleSubmit(onSubmit)} className="gap-2">
-            <Save className="w-4 h-4" /> Save Changes
+          <Button onClick={handleSubmit(onSubmit)} className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90">
+            <Save className="w-4 h-4" /> Save Configuration
           </Button>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-3 gap-6">
           
-          {/* Main Settings Column */}
           <div className="md:col-span-2 space-y-6">
             
             <Card className="bg-card border-border">
               <CardHeader>
-                <CardTitle>Core Identity</CardTitle>
-                <CardDescription>Define who Pat is and their primary purpose.</CardDescription>
+                <CardTitle className="text-primary">1. Brain (LLM)</CardTitle>
+                <CardDescription>The core System Prompt that defines the persona and rules.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Name</Label>
-                    <Input id="name" {...register("name")} className="bg-black/20 border-white/10" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="role">Role</Label>
-                    <Input id="role" {...register("role")} className="bg-black/20 border-white/10" />
-                  </div>
+                <div className="space-y-2">
+                  <Label htmlFor="name">Persona Name</Label>
+                  <Input id="name" {...register("name")} className="bg-black/20 border-white/10" />
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="coreIdentity">System Prompt / Identity</Label>
+                  <Label htmlFor="systemPrompt">System Prompt</Label>
                   <Textarea 
-                    id="coreIdentity" 
-                    {...register("coreIdentity")} 
-                    className="min-h-[150px] bg-black/20 border-white/10 font-mono text-sm" 
+                    id="systemPrompt" 
+                    {...register("systemPrompt")} 
+                    className="min-h-[400px] bg-black/20 border-white/10 font-mono text-xs leading-relaxed" 
                   />
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-card border-border">
-              <CardHeader>
-                <CardTitle>Behavioral Guidelines</CardTitle>
-                <CardDescription>Instructions for tone, pacing, and emotional intelligence.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="toneGuidelines">Tone & Style</Label>
-                  <Textarea 
-                    id="toneGuidelines" 
-                    {...register("toneGuidelines")} 
-                    className="min-h-[150px] bg-black/20 border-white/10 font-mono text-sm" 
-                  />
-                </div>
-                 <div className="space-y-2">
-                  <Label htmlFor="knowledgeBase">Knowledge & Context</Label>
-                  <Textarea 
-                    id="knowledgeBase" 
-                    {...register("knowledgeBase")} 
-                    className="min-h-[100px] bg-black/20 border-white/10 font-mono text-sm" 
-                  />
+                  <p className="text-xs text-muted-foreground">This is the exact prompt text sent to the LLM.</p>
                 </div>
               </CardContent>
             </Card>
 
           </div>
 
-          {/* Sidebar Settings */}
           <div className="space-y-6">
             <Card className="bg-card border-border">
               <CardHeader>
-                <CardTitle>Voice Synthesis</CardTitle>
-                <CardDescription>Adjust audio output parameters.</CardDescription>
+                <CardTitle className="text-primary">3. Actor (TTS)</CardTitle>
+                <CardDescription>Global audio rendering settings.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="space-y-4">
                   <div className="flex justify-between">
-                    <Label>Speaking Rate</Label>
+                    <Label>Base Speaking Rate</Label>
                     <span className="text-xs text-muted-foreground">{watch('voiceSpeed')}x</span>
                   </div>
                   <Slider 
@@ -140,7 +106,7 @@ export default function Admin() {
                 
                 <div className="space-y-4">
                   <div className="flex justify-between">
-                    <Label>Pitch</Label>
+                    <Label>Base Pitch</Label>
                     <span className="text-xs text-muted-foreground">{watch('voicePitch')}</span>
                   </div>
                   <Slider 
@@ -151,23 +117,17 @@ export default function Admin() {
                     onValueChange={(val) => setValue('voicePitch', val[0])}
                   />
                 </div>
-
-                <div className="pt-4 border-t border-white/5">
-                   <Button variant="outline" className="w-full" type="button" onClick={() => updatePersona({ voiceSpeed: 1.0, voicePitch: 1.0 })}>
-                     <RotateCcw className="w-4 h-4 mr-2" /> Reset Audio
-                   </Button>
-                </div>
               </CardContent>
             </Card>
             
             <Card className="bg-card border-border/50">
                <CardHeader>
-                 <CardTitle className="text-sm uppercase tracking-widest text-muted-foreground">Tips</CardTitle>
+                 <CardTitle className="text-sm uppercase tracking-widest text-muted-foreground">Pipeline Info</CardTitle>
                </CardHeader>
-               <CardContent className="text-sm text-muted-foreground space-y-2">
-                 <p>• Use ellipsis (...) to create natural pauses.</p>
-                 <p>• Explicitly instruct Pat to be "warm" or "concise".</p>
-                 <p>• The System Prompt is the single most important factor in personality.</p>
+               <CardContent className="text-xs text-muted-foreground space-y-3">
+                 <p><strong>Brain:</strong> Generates raw text based on the System Prompt.</p>
+                 <p><strong>Director:</strong> Adds prosody tags (tone, pace, pauses) to the text.</p>
+                 <p><strong>Actor:</strong> Converts structured text into SSML for the TTS engine.</p>
                </CardContent>
             </Card>
           </div>
