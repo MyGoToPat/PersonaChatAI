@@ -48,8 +48,8 @@ export default function Admin() {
     if (persona) {
       setValue('name', persona.name);
       setValue('systemPrompt', persona.systemPrompt);
-      setValue('voiceId', persona.voiceId || 'verse');
-      setValue('voiceSpeed', persona.voiceSpeed);
+      setValue('voiceId', persona.publishedVoiceId || persona.voiceId || 'verse');
+      setValue('voiceSpeed', persona.publishedVoiceSpeed || persona.voiceSpeed);
       setValue('voiceInstructions', persona.voiceInstructions || '');
     }
   }, [persona, setValue]);
