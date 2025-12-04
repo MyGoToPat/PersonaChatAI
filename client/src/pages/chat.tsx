@@ -400,34 +400,6 @@ export default function Chat() {
            {!realtimeMode && isLoading && <span className="text-xs text-muted-foreground ml-2">Thinking...</span>}
         </div>
         <div className="flex items-center gap-3">
-          <Button
-            size="sm"
-            onClick={() => setRealtimeMode(true)}
-            className={`rounded-md font-semibold transition-all flex items-center gap-1 ${
-              realtimeMode 
-                ? 'bg-blue-600 hover:bg-blue-700 text-white' 
-                : 'bg-white/10 hover:bg-white/20 text-white/60'
-            }`}
-            disabled={realtimeConnecting}
-            data-testid="button-talk-header"
-          >
-            <Mic className="w-4 h-4" />
-            Talk
-          </Button>
-          
-          <Button
-            size="sm"
-            onClick={() => setRealtimeMode(false)}
-            className={`rounded-md font-semibold transition-all flex items-center gap-1 ${
-              !realtimeMode 
-                ? 'bg-purple-600 hover:bg-purple-700 text-white' 
-                : 'bg-white/10 hover:bg-white/20 text-white/60'
-            }`}
-            data-testid="button-type-header"
-          >
-            <Keyboard className="w-4 h-4" />
-            Type
-          </Button>
           <Button 
             variant="ghost" 
             size="icon" 
@@ -594,20 +566,22 @@ export default function Chat() {
         </div>
 
         <div className="w-full max-w-xl flex flex-col items-center gap-6">
-          <form onSubmit={handleSubmit} className="w-full relative group">
-             <input
-               type="text"
-               value={inputText}
-               onChange={(e) => setInputText(e.target.value)}
-               placeholder="Type a message or tap the mic to speak..."
-               className="w-full bg-white/5 border border-white/10 rounded-full px-6 py-4 text-center text-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground/50"
-               disabled={isLoading}
-               data-testid="input-message"
-             />
-          </form>
+          {!realtimeMode && (
+            <form onSubmit={handleSubmit} className="w-full relative group">
+               <input
+                 type="text"
+                 value={inputText}
+                 onChange={(e) => setInputText(e.target.value)}
+                 placeholder="Type a message..."
+                 className="w-full bg-white/5 border border-white/10 rounded-full px-6 py-4 text-center text-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground/50"
+                 disabled={isLoading}
+                 data-testid="input-message"
+               />
+            </form>
+          )}
 
           <div className="flex items-center gap-4">
-            {/* Mute button - only show in realtime mode when connected */}
+            {/* Mute button - only show in Talk mode when connected */}
             <AnimatePresence>
               {realtimeMode && realtimeConnected && (
                 <motion.div
@@ -633,18 +607,38 @@ export default function Chat() {
               )}
             </AnimatePresence>
 
+            {/* Talk button */}
             <Button
               size="lg"
-              className={`h-20 w-20 rounded-full shadow-2xl transition-all duration-300 ${isRecording ? 'bg-destructive hover:bg-destructive/90 scale-110 animate-pulse' : 'bg-primary hover:bg-primary/90 hover:scale-105'}`}
-              onClick={realtimeMode ? handleRealtimeToggleRecord : handleToggleRecord}
-              disabled={realtimeMode ? (!realtimeConnected || realtimeConnecting) : isLoading}
-              data-testid="button-record"
+              onClick={() => setRealtimeMode(true)}
+              className={`h-20 w-20 rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center ${
+                realtimeMode 
+                  ? 'bg-blue-600 hover:bg-blue-700 text-white scale-110' 
+                  : 'bg-white/10 hover:bg-white/20 text-white/60'
+              }`}
+              disabled={realtimeConnecting}
+              data-testid="button-talk"
             >
-              {isRecording ? <MicOff className="w-8 h-8" /> : <Mic className="w-8 h-8" />}
+              <Mic className="w-8 h-8" />
+            </Button>
+
+            {/* Chat button */}
+            <Button
+              size="lg"
+              onClick={() => setRealtimeMode(false)}
+              className={`h-16 w-16 rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center ${
+                !realtimeMode 
+                  ? 'bg-purple-600 hover:bg-purple-700 text-white' 
+                  : 'bg-white/10 hover:bg-white/20 text-white/60'
+              }`}
+              data-testid="button-chat"
+            >
+              <Keyboard className="w-6 h-6" />
             </Button>
             
+            {/* Stop button - only show in Talk mode when active */}
             <AnimatePresence>
-              {(isSpeaking || isRecording || isLoading || continuousMode || (realtimeMode && realtimeConnected)) && (
+              {realtimeMode && (isSpeaking || isRecording || (realtimeMode && realtimeConnected)) && (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -654,7 +648,7 @@ export default function Chat() {
                     size="lg"
                     variant="outline"
                     className="h-14 w-14 rounded-full border-2 border-red-500/50 bg-red-500/10 hover:bg-red-500/20 hover:border-red-500 text-red-500 shadow-lg"
-                    onClick={realtimeMode ? handleRealtimeStop : handleStop}
+                    onClick={handleRealtimeStop}
                     data-testid="button-stop"
                     title="Stop conversation"
                   >
