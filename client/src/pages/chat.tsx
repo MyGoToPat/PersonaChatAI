@@ -26,7 +26,7 @@ export default function Chat() {
   const stoppedRef = useRef(false);
   
   // Realtime mode state
-  const [realtimeMode, setRealtimeMode] = useState(true); // Default to Talk mode
+  const [realtimeMode, setRealtimeMode] = useState(false); // Wait for user to click Talk or Chat
   const [realtimeConnected, setRealtimeConnected] = useState(false);
   const [realtimeConnecting, setRealtimeConnecting] = useState(false);
   const [realtimeTranscript, setRealtimeTranscript] = useState("");
@@ -632,13 +632,13 @@ export default function Chat() {
               )}
             </AnimatePresence>
 
-            {/* Talk button */}
+            {/* Talk button - Green */}
             <Button
               size="lg"
               onClick={handleTalkClick}
               className={`h-20 w-20 rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center ${
                 realtimeMode 
-                  ? 'bg-blue-600 hover:bg-blue-700 text-white scale-110' 
+                  ? 'bg-green-600 hover:bg-green-700 text-white scale-110' 
                   : 'bg-white/10 hover:bg-white/20 text-white/60'
               }`}
               disabled={realtimeConnecting}
@@ -647,13 +647,13 @@ export default function Chat() {
               <Mic className="w-8 h-8" />
             </Button>
 
-            {/* Chat button */}
+            {/* Chat button - Blue */}
             <Button
               size="lg"
               onClick={() => setRealtimeMode(false)}
               className={`h-16 w-16 rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center ${
                 !realtimeMode 
-                  ? 'bg-purple-600 hover:bg-purple-700 text-white' 
+                  ? 'bg-blue-600 hover:bg-blue-700 text-white' 
                   : 'bg-white/10 hover:bg-white/20 text-white/60'
               }`}
               data-testid="button-chat"
