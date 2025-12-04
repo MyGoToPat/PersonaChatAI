@@ -54,15 +54,23 @@ export const insertMessageSchema = createInsertSchema(messages).omit({
 export type InsertMessage = z.infer<typeof insertMessageSchema>;
 export type Message = typeof messages.$inferSelect;
 
+// ADMIN DEFAULT SETTINGS - These are the LOCKED defaults for ALL users
+// These are hardcoded so they work the same in development and production
+export const ADMIN_DEFAULTS = {
+  VOICE: 'shimmer',
+  SPEED: '1.3',
+  VOICE_INSTRUCTIONS: 'Speak in a calm, warm, educated tone. Sound like a thoughtful conversational partner who genuinely cares. Use natural pacing with appropriate pauses.',
+} as const;
+
 // Persona settings table - stores customizable persona configurations
 export const personaSettings = pgTable("persona_settings", {
   id: serial("id").primaryKey(),
   userId: text("user_id").notNull().default("default_user"),
   name: text("name").notNull(),
   systemPrompt: text("system_prompt").notNull(),
-  voiceId: text("voice_id").notNull().default("verse"), // OpenAI TTS voice
-  voiceSpeed: text("voice_speed").notNull().default("1.0"),
-  voiceInstructions: text("voice_instructions").notNull().default("Speak in a calm, warm, educated tone. Sound like a thoughtful conversational partner who genuinely cares. Use natural pacing with appropriate pauses."),
+  voiceId: text("voice_id").notNull().default(ADMIN_DEFAULTS.VOICE), // OpenAI TTS voice - LOCKED to shimmer
+  voiceSpeed: text("voice_speed").notNull().default(ADMIN_DEFAULTS.SPEED), // LOCKED to 1.3x
+  voiceInstructions: text("voice_instructions").notNull().default(ADMIN_DEFAULTS.VOICE_INSTRUCTIONS),
   publishedVoiceId: text("published_voice_id"), // The voice used when published
   publishedVoiceSpeed: text("published_voice_speed"), // The voice speed used when published
   createdAt: timestamp("created_at").notNull().defaultNow(),

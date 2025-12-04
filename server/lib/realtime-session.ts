@@ -5,17 +5,16 @@ import WebSocket from 'ws';
 import { OPENAI_TOOLS } from './tools';
 import { handleToolCall, type ToolCall } from './tool-handler';
 import { DEFAULT_SYSTEM_PROMPT } from './brain';
+import { ADMIN_DEFAULTS } from '@shared/schema';
 
-// Valid OpenAI Realtime API voices - LOCKED to shimmer as default
+// Valid OpenAI Realtime API voices - will fall back to ADMIN_DEFAULTS.VOICE if invalid
 const VALID_REALTIME_VOICES = ['alloy', 'ash', 'ballad', 'coral', 'echo', 'sage', 'shimmer', 'verse', 'marin', 'cedar'];
-const DEFAULT_VOICE = 'shimmer';
-const DEFAULT_SPEED = 1.3;
 
-// Validate and sanitize voice - returns shimmer if invalid
+// Validate and sanitize voice - returns ADMIN_DEFAULTS.VOICE if invalid
 function sanitizeVoice(voice: string | undefined): string {
   if (!voice || !VALID_REALTIME_VOICES.includes(voice.toLowerCase())) {
-    console.log(`[RealtimeSession] Invalid voice "${voice}", using default: ${DEFAULT_VOICE}`);
-    return DEFAULT_VOICE;
+    console.log(`[RealtimeSession] Invalid voice "${voice}", using admin default: ${ADMIN_DEFAULTS.VOICE}`);
+    return ADMIN_DEFAULTS.VOICE;
   }
   return voice.toLowerCase();
 }

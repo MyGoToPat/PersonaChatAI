@@ -13,6 +13,7 @@ import { useForm } from 'react-hook-form';
 import { useEffect, useState } from 'react';
 import { getVoices, publishPersona, type Voice } from '@/lib/api';
 import { speak, cancelSpeech } from '@/lib/voice';
+import { ADMIN_DEFAULTS } from '@shared/schema';
 
 export default function Admin() {
   const { persona, updatePersona, loadPersona, personaLoaded } = useStore();
@@ -44,15 +45,15 @@ export default function Admin() {
   }, [loadPersona, personaLoaded]);
 
   // Update form when persona loads - use reset to ensure all values are set atomically
-  // LOCKED defaults: shimmer voice at 1.3x speed
+  // ALWAYS use ADMIN_DEFAULTS as fallback for consistent behavior
   useEffect(() => {
     if (persona) {
       reset({
         name: persona.name,
         systemPrompt: persona.systemPrompt,
-        voiceId: persona.voiceId || 'shimmer',
-        voiceSpeed: persona.voiceSpeed || '1.3',
-        voiceInstructions: persona.voiceInstructions || '',
+        voiceId: persona.voiceId || ADMIN_DEFAULTS.VOICE,
+        voiceSpeed: persona.voiceSpeed || ADMIN_DEFAULTS.SPEED,
+        voiceInstructions: persona.voiceInstructions || ADMIN_DEFAULTS.VOICE_INSTRUCTIONS,
       });
     }
   }, [persona, reset]);

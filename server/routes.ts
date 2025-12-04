@@ -9,6 +9,7 @@ import { actorProcess } from "./lib/actor";
 import { textToSpeech, getAvailableVoices, type OpenAIVoice } from "./lib/tts";
 import { RealtimeSession } from "./lib/realtime-session";
 import { z } from "zod";
+import { ADMIN_DEFAULTS } from "@shared/schema";
 
 // Request schemas
 const processMessageSchema = z.object({
@@ -46,9 +47,9 @@ export async function registerRoutes(
     const userId = "default_user";
     let persona = await storage.getPersonaByUser(userId);
     
-    // Create realtime session with OpenAI - LOCKED to shimmer voice as default
+    // Create realtime session with OpenAI - ALWAYS use ADMIN_DEFAULTS as fallback
     const session = new RealtimeSession({
-      voice: persona?.voiceId || 'shimmer',
+      voice: persona?.voiceId || ADMIN_DEFAULTS.VOICE,
       systemPrompt: persona?.systemPrompt || DEFAULT_SYSTEM_PROMPT
     });
 
@@ -205,14 +206,14 @@ export async function registerRoutes(
       // Get persona settings
       let persona = await storage.getPersonaByUser(userId);
       if (!persona) {
-        // Create default persona - LOCKED to shimmer voice at 1.3x speed
+        // Create default persona - ALWAYS use ADMIN_DEFAULTS
         persona = await storage.createPersona({
           userId,
           name: "Pat",
           systemPrompt: DEFAULT_SYSTEM_PROMPT,
-          voiceId: "shimmer",
-          voiceSpeed: "1.3",
-          voiceInstructions: "Speak in a calm, warm, educated tone. Sound like a thoughtful conversational partner who genuinely cares. Use natural pacing with appropriate pauses.",
+          voiceId: ADMIN_DEFAULTS.VOICE,
+          voiceSpeed: ADMIN_DEFAULTS.SPEED,
+          voiceInstructions: ADMIN_DEFAULTS.VOICE_INSTRUCTIONS,
         });
       }
 
@@ -283,14 +284,14 @@ export async function registerRoutes(
       let persona = await storage.getPersonaByUser(userId);
       
       if (!persona) {
-        // Create default persona - LOCKED to shimmer voice at 1.3x speed
+        // Create default persona - ALWAYS use ADMIN_DEFAULTS
         persona = await storage.createPersona({
           userId,
           name: "Pat",
           systemPrompt: DEFAULT_SYSTEM_PROMPT,
-          voiceId: "shimmer",
-          voiceSpeed: "1.3",
-          voiceInstructions: "Speak in a calm, warm, educated tone. Sound like a thoughtful conversational partner who genuinely cares. Use natural pacing with appropriate pauses.",
+          voiceId: ADMIN_DEFAULTS.VOICE,
+          voiceSpeed: ADMIN_DEFAULTS.SPEED,
+          voiceInstructions: ADMIN_DEFAULTS.VOICE_INSTRUCTIONS,
         });
       }
 
