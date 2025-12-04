@@ -6,6 +6,20 @@ import { OPENAI_TOOLS } from './tools';
 import { handleToolCall, type ToolCall } from './tool-handler';
 import { DEFAULT_SYSTEM_PROMPT } from './brain';
 
+// Valid OpenAI Realtime API voices - LOCKED to shimmer as default
+const VALID_REALTIME_VOICES = ['alloy', 'ash', 'ballad', 'coral', 'echo', 'sage', 'shimmer', 'verse', 'marin', 'cedar'];
+const DEFAULT_VOICE = 'shimmer';
+const DEFAULT_SPEED = 1.3;
+
+// Validate and sanitize voice - returns shimmer if invalid
+function sanitizeVoice(voice: string | undefined): string {
+  if (!voice || !VALID_REALTIME_VOICES.includes(voice.toLowerCase())) {
+    console.log(`[RealtimeSession] Invalid voice "${voice}", using default: ${DEFAULT_VOICE}`);
+    return DEFAULT_VOICE;
+  }
+  return voice.toLowerCase();
+}
+
 export interface RealtimeSessionConfig {
   voice?: string;
   systemPrompt?: string;
@@ -35,9 +49,10 @@ export class RealtimeSession {
 
   constructor(config: RealtimeSessionConfig = {}) {
     this.config = {
-      voice: config.voice || 'nova',
+      voice: sanitizeVoice(config.voice),
       systemPrompt: config.systemPrompt || DEFAULT_SYSTEM_PROMPT
     };
+    console.log(`[RealtimeSession] Initialized with voice: ${this.config.voice}`);
   }
 
   async connect(): Promise<void> {

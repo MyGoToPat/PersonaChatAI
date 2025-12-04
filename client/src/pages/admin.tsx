@@ -44,13 +44,14 @@ export default function Admin() {
   }, [loadPersona, personaLoaded]);
 
   // Update form when persona loads - use reset to ensure all values are set atomically
+  // LOCKED defaults: shimmer voice at 1.3x speed
   useEffect(() => {
     if (persona) {
       reset({
         name: persona.name,
         systemPrompt: persona.systemPrompt,
-        voiceId: persona.voiceId || 'verse',
-        voiceSpeed: persona.voiceSpeed || '1.0',
+        voiceId: persona.voiceId || 'shimmer',
+        voiceSpeed: persona.voiceSpeed || '1.3',
         voiceInstructions: persona.voiceInstructions || '',
       });
     }

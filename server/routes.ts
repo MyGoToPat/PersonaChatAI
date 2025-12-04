@@ -46,9 +46,9 @@ export async function registerRoutes(
     const userId = "default_user";
     let persona = await storage.getPersonaByUser(userId);
     
-    // Create realtime session with OpenAI
+    // Create realtime session with OpenAI - LOCKED to shimmer voice as default
     const session = new RealtimeSession({
-      voice: persona?.voiceId || 'nova',
+      voice: persona?.voiceId || 'shimmer',
       systemPrompt: persona?.systemPrompt || DEFAULT_SYSTEM_PROMPT
     });
 
@@ -205,13 +205,13 @@ export async function registerRoutes(
       // Get persona settings
       let persona = await storage.getPersonaByUser(userId);
       if (!persona) {
-        // Create default persona
+        // Create default persona - LOCKED to shimmer voice at 1.3x speed
         persona = await storage.createPersona({
           userId,
           name: "Pat",
           systemPrompt: DEFAULT_SYSTEM_PROMPT,
-          voiceId: "verse",
-          voiceSpeed: "1.0",
+          voiceId: "shimmer",
+          voiceSpeed: "1.3",
           voiceInstructions: "Speak in a calm, warm, educated tone. Sound like a thoughtful conversational partner who genuinely cares. Use natural pacing with appropriate pauses.",
         });
       }
@@ -283,13 +283,13 @@ export async function registerRoutes(
       let persona = await storage.getPersonaByUser(userId);
       
       if (!persona) {
-        // Create default persona
+        // Create default persona - LOCKED to shimmer voice at 1.3x speed
         persona = await storage.createPersona({
           userId,
           name: "Pat",
           systemPrompt: DEFAULT_SYSTEM_PROMPT,
-          voiceId: "verse",
-          voiceSpeed: "1.0",
+          voiceId: "shimmer",
+          voiceSpeed: "1.3",
           voiceInstructions: "Speak in a calm, warm, educated tone. Sound like a thoughtful conversational partner who genuinely cares. Use natural pacing with appropriate pauses.",
         });
       }
