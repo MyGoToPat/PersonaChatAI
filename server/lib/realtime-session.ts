@@ -251,33 +251,17 @@ export class RealtimeSession {
     }
   }
 
-  // Send initial greeting trigger - creates a user message that prompts Pat to greet
+  // Send initial greeting trigger - just requests a response, letting the system prompt guide behavior
   sendGreeting(): void {
     if (!this.ws || !this.isConnected) return;
 
-    // Create a user conversation item with a greeting trigger
-    const greetingEvent = {
-      type: 'conversation.item.create',
-      item: {
-        type: 'message',
-        role: 'user',
-        content: [
-          {
-            type: 'input_text',
-            text: 'Say a brief, friendly greeting. Keep it to one sentence.'
-          }
-        ]
-      }
-    };
-
-    this.ws.send(JSON.stringify(greetingEvent));
-
-    // Immediately request response
+    // Request a greeting response - the system prompt already defines how Pat should greet
+    // We just trigger a response without overriding with hardcoded instructions
     const responseEvent = {
       type: 'response.create',
       response: {
         modalities: ['text', 'audio'],
-        instructions: this.config.systemPrompt
+        instructions: 'Open the conversation with a brief 1-3 word greeting only. Follow your persona instructions.'
       }
     };
 
