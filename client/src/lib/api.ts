@@ -41,6 +41,7 @@ export interface PersonaSettings {
   voiceSpeed: string;
   voiceInstructions: string;
   publishedVoiceId?: string;
+  publishedVoiceSpeed?: string;
 }
 
 export interface Voice {
@@ -101,11 +102,11 @@ export async function updatePersona(id: number, updates: Partial<Omit<PersonaSet
   return response.json();
 }
 
-export async function publishPersona(id: number, voiceId: string): Promise<{ persona: PersonaSettings }> {
+export async function publishPersona(id: number, voiceId: string, voiceSpeed: string): Promise<{ persona: PersonaSettings }> {
   const response = await fetch(`/api/persona/${id}/publish`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ voiceId })
+    body: JSON.stringify({ voiceId, voiceSpeed })
   });
 
   if (!response.ok) {

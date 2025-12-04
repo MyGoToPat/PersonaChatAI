@@ -64,6 +64,7 @@ export const personaSettings = pgTable("persona_settings", {
   voiceSpeed: text("voice_speed").notNull().default("1.0"),
   voiceInstructions: text("voice_instructions").notNull().default("Speak in a calm, warm, educated tone. Sound like a thoughtful conversational partner who genuinely cares. Use natural pacing with appropriate pauses."),
   publishedVoiceId: text("published_voice_id"), // The voice used when published
+  publishedVoiceSpeed: text("published_voice_speed"), // The voice speed used when published
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });

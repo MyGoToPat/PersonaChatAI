@@ -315,14 +315,15 @@ export async function registerRoutes(
     }
   });
 
-  // Publish persona with current voice as default
+  // Publish persona with current voice and speed as default
   app.post("/api/persona/:id/publish", async (req, res) => {
     try {
       const personaId = parseInt(req.params.id);
-      const { voiceId } = req.body;
+      const { voiceId, voiceSpeed } = req.body;
       
       const updatedPersona = await storage.updatePersona(personaId, {
-        publishedVoiceId: voiceId
+        publishedVoiceId: voiceId,
+        publishedVoiceSpeed: voiceSpeed
       });
       
       if (!updatedPersona) {

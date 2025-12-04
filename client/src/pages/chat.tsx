@@ -6,7 +6,7 @@ import { AudioVisualizer } from '@/components/audio-visualizer';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Switch } from '@/components/ui/switch';
-import { Mic, MicOff, Settings, History, Volume2, VolumeX, X, AlertCircle, Loader2, Square, Zap, Globe, MessageSquarePlus } from 'lucide-react';
+import { Mic, MicOff, Settings, History, Volume2, VolumeX, X, AlertCircle, Loader2, Square, Zap, Globe, MessageSquarePlus, Keyboard } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'wouter';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -26,7 +26,7 @@ export default function Chat() {
   const stoppedRef = useRef(false);
   
   // Realtime mode state
-  const [realtimeMode, setRealtimeMode] = useState(false);
+  const [realtimeMode, setRealtimeMode] = useState(true); // Default to Talk mode
   const [realtimeConnected, setRealtimeConnected] = useState(false);
   const [realtimeConnecting, setRealtimeConnecting] = useState(false);
   const [realtimeTranscript, setRealtimeTranscript] = useState("");
@@ -399,16 +399,35 @@ export default function Chat() {
            )}
            {!realtimeMode && isLoading && <span className="text-xs text-muted-foreground ml-2">Thinking...</span>}
         </div>
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground">Realtime</span>
-            <Switch 
-              checked={realtimeMode}
-              onCheckedChange={setRealtimeMode}
-              disabled={realtimeConnecting}
-              data-testid="switch-realtime-mode"
-            />
-          </div>
+        <div className="flex items-center gap-3">
+          <Button
+            size="sm"
+            onClick={() => setRealtimeMode(true)}
+            className={`rounded-md font-semibold transition-all flex items-center gap-1 ${
+              realtimeMode 
+                ? 'bg-blue-600 hover:bg-blue-700 text-white' 
+                : 'bg-white/10 hover:bg-white/20 text-white/60'
+            }`}
+            disabled={realtimeConnecting}
+            data-testid="button-talk-header"
+          >
+            <Mic className="w-4 h-4" />
+            Talk
+          </Button>
+          
+          <Button
+            size="sm"
+            onClick={() => setRealtimeMode(false)}
+            className={`rounded-md font-semibold transition-all flex items-center gap-1 ${
+              !realtimeMode 
+                ? 'bg-purple-600 hover:bg-purple-700 text-white' 
+                : 'bg-white/10 hover:bg-white/20 text-white/60'
+            }`}
+            data-testid="button-type-header"
+          >
+            <Keyboard className="w-4 h-4" />
+            Type
+          </Button>
           <Button 
             variant="ghost" 
             size="icon" 

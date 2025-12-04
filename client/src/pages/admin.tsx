@@ -106,10 +106,11 @@ export default function Admin() {
     setIsPublishing(true);
     try {
       const voiceId = watch('voiceId');
-      await publishPersona(persona.id, voiceId);
+      const voiceSpeed = watch('voiceSpeed');
+      await publishPersona(persona.id, voiceId, voiceSpeed);
       toast({
         title: "Published",
-        description: `Pat published with voice "${voiceId}". This is now your default voice.`,
+        description: `Pat published with voice "${voiceId}" at ${voiceSpeed}x speed. This is now your default.`,
       });
     } catch (error) {
       toast({
