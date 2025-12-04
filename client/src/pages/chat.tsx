@@ -130,6 +130,19 @@ export default function Chat() {
     setSpeaking(false);
   };
 
+  // Handler for Talk button - ensures connection and triggers greeting
+  const handleTalkClick = async () => {
+    setRealtimeMode(true);
+    
+    // If not connected and not connecting, start connection (which will trigger greeting)
+    if (!realtimeConnected && !realtimeConnecting) {
+      await connectRealtime();
+    } else if (realtimeConnected && realtimeClientRef.current) {
+      // Already connected, send greeting
+      realtimeClientRef.current.sendGreeting();
+    }
+  };
+
   const handleRealtimeToggleRecord = async () => {
     if (!realtimeClientRef.current || !realtimeConnected) return;
     
@@ -614,7 +627,7 @@ export default function Chat() {
             {/* Talk button */}
             <Button
               size="lg"
-              onClick={() => setRealtimeMode(true)}
+              onClick={handleTalkClick}
               className={`h-20 w-20 rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center ${
                 realtimeMode 
                   ? 'bg-blue-600 hover:bg-blue-700 text-white scale-110' 

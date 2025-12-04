@@ -263,7 +263,7 @@ export class RealtimeSession {
         role: 'user',
         content: [
           {
-            type: 'text',
+            type: 'input_text',
             text: 'Say a brief, friendly greeting. Keep it to one sentence.'
           }
         ]
