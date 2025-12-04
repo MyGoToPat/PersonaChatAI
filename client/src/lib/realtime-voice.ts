@@ -257,7 +257,8 @@ export class RealtimeVoiceClient {
     }
   }
 
-  stopListening(): void {
+  // skipCommit: true when stopping due to interrupt/stop action (no audio to commit)
+  stopListening(skipCommit: boolean = false): void {
     if (!this.isListening) return;
 
     // Disconnect audio nodes
@@ -279,8 +280,9 @@ export class RealtimeVoiceClient {
 
     this.isListening = false;
 
-    // Commit audio buffer
-    if (this.ws && this.isConnected) {
+    // Only commit audio buffer if we're not skipping it (e.g., not during an interrupt)
+    // Committing an empty buffer causes errors
+    if (!skipCommit && this.ws && this.isConnected) {
       this.ws.send(JSON.stringify({ type: 'commit_audio' }));
     }
 

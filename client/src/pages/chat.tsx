@@ -147,7 +147,8 @@ export default function Chat() {
   const handleRealtimeStop = () => {
     if (realtimeClientRef.current) {
       realtimeClientRef.current.interrupt();
-      realtimeClientRef.current.stopListening();
+      // Skip commit when stopping - we're interrupting, not finishing a turn
+      realtimeClientRef.current.stopListening(true);
     }
     setRecording(false);
     setSpeaking(false);
