@@ -101,12 +101,20 @@ export default function Chat() {
       });
       
       client.onReady(() => {
-        console.log('[RealtimeMode] Session ready, sending greeting');
+        console.log('[RealtimeMode] Session ready, sending greeting and starting listening');
         setRealtimeConnected(true);
         setRealtimeConnecting(false);
-        // Trigger Pat's greeting
-        setTimeout(() => {
+        // Trigger Pat's greeting and start listening for user
+        setTimeout(async () => {
           client.sendGreeting();
+          // Start listening after greeting so conversation can continue
+          try {
+            await client.startListening();
+            setRecording(true);
+            console.log('[RealtimeMode] Microphone started for duplex conversation');
+          } catch (err: any) {
+            console.error('[RealtimeMode] Failed to start microphone:', err);
+          }
         }, 500);
       });
       
