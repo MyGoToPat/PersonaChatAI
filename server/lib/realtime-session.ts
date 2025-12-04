@@ -251,6 +251,40 @@ export class RealtimeSession {
     }
   }
 
+  // Send initial greeting trigger - creates a user message that prompts Pat to greet
+  sendGreeting(): void {
+    if (!this.ws || !this.isConnected) return;
+
+    // Create a user conversation item with a greeting trigger
+    const greetingEvent = {
+      type: 'conversation.item.create',
+      item: {
+        type: 'message',
+        role: 'user',
+        content: [
+          {
+            type: 'text',
+            text: 'Say a brief, friendly greeting. Keep it to one sentence.'
+          }
+        ]
+      }
+    };
+
+    this.ws.send(JSON.stringify(greetingEvent));
+
+    // Immediately request response
+    const responseEvent = {
+      type: 'response.create',
+      response: {
+        modalities: ['text', 'audio'],
+        instructions: this.config.systemPrompt
+      }
+    };
+
+    this.ws.send(JSON.stringify(responseEvent));
+    console.log('[RealtimeSession] Greeting triggered');
+  }
+
   sendAudioChunk(base64Audio: string): void {
     if (!this.ws || !this.isConnected) {
       console.warn('[RealtimeSession] Cannot send audio: not connected');

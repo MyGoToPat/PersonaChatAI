@@ -101,9 +101,13 @@ export default function Chat() {
       });
       
       client.onReady(() => {
-        console.log('[RealtimeMode] Session ready');
+        console.log('[RealtimeMode] Session ready, sending greeting');
         setRealtimeConnected(true);
         setRealtimeConnecting(false);
+        // Trigger Pat's greeting
+        setTimeout(() => {
+          client.sendGreeting();
+        }, 500);
       });
       
       await client.connect();

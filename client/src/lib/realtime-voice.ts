@@ -339,6 +339,16 @@ export class RealtimeVoiceClient {
     }
   }
 
+  // Trigger initial greeting from Pat
+  sendGreeting(): void {
+    if (this.ws && this.isConnected) {
+      this.ws.send(JSON.stringify({
+        type: 'greeting'
+      }));
+      console.log('[RealtimeVoice] Greeting requested');
+    }
+  }
+
   private arrayBufferToBase64(buffer: ArrayBuffer): string {
     const bytes = new Uint8Array(buffer);
     let binary = '';
