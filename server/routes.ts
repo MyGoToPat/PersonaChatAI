@@ -315,6 +315,27 @@ export async function registerRoutes(
     }
   });
 
+  // Publish persona with current voice as default
+  app.post("/api/persona/:id/publish", async (req, res) => {
+    try {
+      const personaId = parseInt(req.params.id);
+      const { voiceId } = req.body;
+      
+      const updatedPersona = await storage.updatePersona(personaId, {
+        publishedVoiceId: voiceId
+      });
+      
+      if (!updatedPersona) {
+        return res.status(404).json({ error: "Persona not found" });
+      }
+
+      res.json({ persona: updatedPersona });
+    } catch (error: any) {
+      console.error("Error publishing persona:", error);
+      res.status(500).json({ error: "Failed to publish persona" });
+    }
+  });
+
   // Get available voices
   app.get("/api/voices", (req, res) => {
     res.json({ voices: getAvailableVoices() });

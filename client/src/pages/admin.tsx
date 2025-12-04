@@ -6,12 +6,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { Slider } from '@/components/ui/slider';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ArrowLeft, Save, Volume2 } from 'lucide-react';
+import { ArrowLeft, Save, Volume2, Globe } from 'lucide-react';
 import { Link } from 'wouter';
 import { useToast } from '@/hooks/use-toast';
 import { useForm } from 'react-hook-form';
 import { useEffect, useState } from 'react';
-import { getVoices, type Voice } from '@/lib/api';
+import { getVoices, publishPersona, type Voice } from '@/lib/api';
 import { speak, cancelSpeech } from '@/lib/voice';
 
 export default function Admin() {
@@ -19,6 +19,7 @@ export default function Admin() {
   const { toast } = useToast();
   const [voices, setVoices] = useState<Voice[]>([]);
   const [isTestingVoice, setIsTestingVoice] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
   
   const { register, handleSubmit, setValue, watch } = useForm({
     defaultValues: {
@@ -100,6 +101,27 @@ export default function Admin() {
     }
   };
 
+  const handlePublish = async () => {
+    if (!persona) return;
+    setIsPublishing(true);
+    try {
+      const voiceId = watch('voiceId');
+      await publishPersona(persona.id, voiceId);
+      toast({
+        title: "Published",
+        description: `Pat published with voice "${voiceId}". This is now your default voice.`,
+      });
+    } catch (error) {
+      toast({
+        title: "Publish Failed",
+        description: "Failed to publish persona. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsPublishing(false);
+    }
+  };
+
   if (!persona || !personaLoaded) {
     return (
       <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-6">
@@ -173,7 +195,9 @@ export default function Admin() {
                   <Label>Voice</Label>
                   <Select value={watch('voiceId')} onValueChange={(val) => setValue('voiceId', val)}>
                     <SelectTrigger className="bg-black/20 border-white/10" data-testid="select-voice">
-                      <SelectValue placeholder="Select a voice" />
+                      <SelectValue>
+                        {voices.find(v => v.id === watch('voiceId'))?.name || 'Select a voice'}
+                      </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
                       {voices.map((voice) => (
@@ -186,6 +210,9 @@ export default function Admin() {
                       ))}
                     </SelectContent>
                   </Select>
+                  {persona?.publishedVoiceId && (
+                    <p className="text-xs text-muted-foreground">Published with: {voices.find(v => v.id === persona.publishedVoiceId)?.name}</p>
+                  )}
                 </div>
 
                 <div className="space-y-4">
@@ -224,6 +251,18 @@ export default function Admin() {
                 >
                   <Volume2 className="w-4 h-4" />
                   {isTestingVoice ? 'Stop Test' : 'Test Voice'}
+                </Button>
+
+                <Button 
+                  type="button" 
+                  variant="default"
+                  className="w-full gap-2 bg-green-600 hover:bg-green-700"
+                  onClick={handlePublish}
+                  disabled={isPublishing}
+                  data-testid="button-publish"
+                >
+                  <Globe className="w-4 h-4" />
+                  {isPublishing ? 'Publishing...' : 'Publish This Voice'}
                 </Button>
               </CardContent>
             </Card>
