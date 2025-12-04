@@ -147,6 +147,11 @@ export async function registerRoutes(
             session.sendTextMessage(message.text);
             break;
             
+          case 'greeting':
+            // Trigger initial greeting from Pat
+            session.sendGreeting();
+            break;
+            
           default:
             console.warn('[WebSocket] Unknown message type:', message.type);
         }
