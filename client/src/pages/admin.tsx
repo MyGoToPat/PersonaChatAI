@@ -21,11 +21,11 @@ export default function Admin() {
   const [isTestingVoice, setIsTestingVoice] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
   
-  const { register, handleSubmit, setValue, watch } = useForm({
+  const { register, handleSubmit, setValue, watch, reset } = useForm({
     defaultValues: {
       name: '',
       systemPrompt: '',
-      voiceId: 'verse',
+      voiceId: '',
       voiceSpeed: '1.0',
       voiceInstructions: '',
     }
@@ -43,16 +43,18 @@ export default function Admin() {
     }
   }, [loadPersona, personaLoaded]);
 
-  // Update form when persona loads
+  // Update form when persona loads - use reset to ensure all values are set atomically
   useEffect(() => {
     if (persona) {
-      setValue('name', persona.name);
-      setValue('systemPrompt', persona.systemPrompt);
-      setValue('voiceId', persona.publishedVoiceId || persona.voiceId || 'verse');
-      setValue('voiceSpeed', persona.publishedVoiceSpeed || persona.voiceSpeed);
-      setValue('voiceInstructions', persona.voiceInstructions || '');
+      reset({
+        name: persona.name,
+        systemPrompt: persona.systemPrompt,
+        voiceId: persona.voiceId || 'verse',
+        voiceSpeed: persona.voiceSpeed || '1.0',
+        voiceInstructions: persona.voiceInstructions || '',
+      });
     }
-  }, [persona, setValue]);
+  }, [persona, reset]);
 
   const testVoice = async () => {
     setIsTestingVoice(true);
@@ -194,25 +196,28 @@ export default function Admin() {
               <CardContent className="space-y-6">
                 <div className="space-y-2">
                   <Label>Voice</Label>
-                  <Select value={watch('voiceId')} onValueChange={(val) => setValue('voiceId', val)}>
-                    <SelectTrigger className="bg-black/20 border-white/10" data-testid="select-voice">
-                      <SelectValue>
-                        {voices.find(v => v.id === watch('voiceId'))?.name || 'Select a voice'}
-                      </SelectValue>
-                    </SelectTrigger>
-                    <SelectContent>
-                      {voices.map((voice) => (
-                        <SelectItem key={voice.id} value={voice.id}>
-                          <div className="flex flex-col">
-                            <span className="font-medium">{voice.name}</span>
-                            <span className="text-xs text-muted-foreground">{voice.description}</span>
-                          </div>
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  {persona?.publishedVoiceId && (
-                    <p className="text-xs text-muted-foreground">Published with: {voices.find(v => v.id === persona.publishedVoiceId)?.name}</p>
+                  {!personaLoaded ? (
+                    <div className="h-10 bg-black/20 border border-white/10 rounded-md flex items-center px-3 text-muted-foreground text-sm">
+                      Loading saved voice...
+                    </div>
+                  ) : (
+                    <Select value={watch('voiceId')} onValueChange={(val) => setValue('voiceId', val)}>
+                      <SelectTrigger className="bg-black/20 border-white/10" data-testid="select-voice">
+                        <SelectValue>
+                          {voices.find(v => v.id === watch('voiceId'))?.name || 'Select a voice'}
+                        </SelectValue>
+                      </SelectTrigger>
+                      <SelectContent>
+                        {voices.map((voice) => (
+                          <SelectItem key={voice.id} value={voice.id}>
+                            <div className="flex flex-col">
+                              <span className="font-medium">{voice.name}</span>
+                              <span className="text-xs text-muted-foreground">{voice.description}</span>
+                            </div>
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   )}
                 </div>
 
