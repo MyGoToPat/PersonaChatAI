@@ -265,22 +265,37 @@ export class RealtimeSession {
     }
   }
 
-  // Send initial greeting trigger - just requests a response, letting the system prompt guide behavior
+  // Send initial greeting trigger - dynamic time-aware greeting
   sendGreeting(): void {
     if (!this.ws || !this.isConnected) return;
 
-    // Request a greeting response - the system prompt already defines how Pat should greet
-    // We just trigger a response without overriding with hardcoded instructions
+    const hour = new Date().getHours();
+    let timeContext = 'afternoon';
+    if (hour >= 5 && hour < 12) timeContext = 'morning';
+    else if (hour >= 12 && hour < 17) timeContext = 'afternoon';
+    else if (hour >= 17 && hour < 21) timeContext = 'evening';
+    else timeContext = 'night';
+
+    const greetingInstruction = `Greet the user warmly with a brief, natural ${timeContext} opener.
+Keep it to 1-2 short sentences maximum.
+Sound like a friend, not a service agent.
+Examples of good greetings:
+- "Hey! What's on your mind?"
+- "Morning! What are we diving into today?"
+- "Hey there! What can I help with?"
+Do NOT say "Great to see you!" or any robotic service phrases.
+Be warm, brief, and natural.`;
+
     const responseEvent = {
       type: 'response.create',
       response: {
         modalities: ['text', 'audio'],
-        instructions: 'Open the conversation with a brief 1-3 word greeting only. Follow your persona instructions.'
+        instructions: greetingInstruction
       }
     };
 
     this.ws.send(JSON.stringify(responseEvent));
-    console.log('[RealtimeSession] Greeting triggered');
+    console.log('[RealtimeSession] Dynamic greeting triggered');
   }
 
   sendAudioChunk(base64Audio: string): void {

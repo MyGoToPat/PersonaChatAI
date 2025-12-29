@@ -1,5 +1,15 @@
 // Frontend API client for calling the backend
 
+// Visitor ID for learning style tracking
+function getVisitorId(): string {
+  let id = localStorage.getItem('pat_visitor_id');
+  if (!id) {
+    id = 'v_' + Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
+    localStorage.setItem('pat_visitor_id', id);
+  }
+  return id;
+}
+
 export interface DirectorOutput {
   style: {
     tone: string;
@@ -56,7 +66,10 @@ export async function processMessage(text: string, conversationId?: number): Pro
 }> {
   const response = await fetch('/api/message', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 
+      'Content-Type': 'application/json',
+      'X-Visitor-Id': getVisitorId(),
+    },
     body: JSON.stringify({ text, conversationId })
   });
 

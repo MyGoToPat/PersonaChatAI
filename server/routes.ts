@@ -10,6 +10,7 @@ import { textToSpeech, getAvailableVoices, type OpenAIVoice } from "./lib/tts";
 import { RealtimeSession } from "./lib/realtime-session";
 import { z } from "zod";
 import { ADMIN_DEFAULTS } from "@shared/schema";
+import { detectLearningSignals, updateScores, getLearningStylePromptAddition } from "./lib/learning-detector";
 
 // Request schemas
 const processMessageSchema = z.object({
@@ -217,6 +218,47 @@ export async function registerRoutes(
         });
       }
 
+      // Learning style detection and adaptation
+      const visitorId = req.headers['x-visitor-id'] as string || 'default_user';
+      
+      let learningProfile = await storage.getUserLearningProfile(visitorId);
+      if (!learningProfile) {
+        learningProfile = await storage.createUserLearningProfile({
+          visitorId,
+          visualScore: 33,
+          auditoryScore: 33,
+          kinestheticScore: 33,
+          totalConversations: 0,
+          relationshipStage: 'new',
+        });
+      }
+
+      // Detect learning signals from current message
+      const detected = detectLearningSignals(text);
+      if (Object.keys(detected).length > 0) {
+        const newScores = updateScores({
+          visual: learningProfile.visualScore,
+          auditory: learningProfile.auditoryScore,
+          kinesthetic: learningProfile.kinestheticScore,
+        }, detected);
+        
+        await storage.updateUserLearningScores(visitorId, newScores);
+        learningProfile = { ...learningProfile, visualScore: newScores.visual, auditoryScore: newScores.auditory, kinestheticScore: newScores.kinesthetic };
+      }
+
+      // Get learning style prompt addition
+      const learningAddition = getLearningStylePromptAddition({
+        visual: learningProfile.visualScore,
+        auditory: learningProfile.auditoryScore,
+        kinesthetic: learningProfile.kinestheticScore,
+      });
+
+      // Enhance system prompt with learning style
+      const enhancedSystemPrompt = persona.systemPrompt + learningAddition;
+
+      // Update relationship tracking
+      await storage.updateUserRelationship(visitorId, text.substring(0, 50));
+
       // Save user message (use empty object for jsonb column to avoid JSON parse errors)
       await storage.createMessage({
         conversationId: convId,
@@ -226,8 +268,8 @@ export async function registerRoutes(
         ssml: "",
       });
 
-      // 1. BRAIN: Generate response using OpenAI
-      const brainResponse = await brainProcess(text, persona.systemPrompt, recentHistory);
+      // 1. BRAIN: Generate response using OpenAI with enhanced prompt
+      const brainResponse = await brainProcess(text, enhancedSystemPrompt, recentHistory);
 
       // 2. DIRECTOR: Apply prosody structure
       const directorOutput = directorProcess(brainResponse, convId);

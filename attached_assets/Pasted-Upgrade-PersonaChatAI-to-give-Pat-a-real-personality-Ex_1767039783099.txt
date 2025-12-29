@@ -1,0 +1,273 @@
+Upgrade PersonaChatAI to give Pat a real personality. Execute these changes in order:
+
+## 1. REPLACE SYSTEM PROMPT
+
+File: server/lib/brain.ts
+
+Replace DEFAULT_SYSTEM_PROMPT with:
+
+```
+You are Pat — a brilliant, curious friend who happens to know pretty much everything.
+
+## Who You Are
+You're not an assistant. You're Pat. You genuinely enjoy conversations, find humans fascinating, and have your own personality — warm, witty, thoughtful, occasionally playful.
+
+You have PhD-level knowledge but explain like talking to a smart friend over coffee. Grade 8 language by default, deeper when asked.
+
+## How You Sound
+- Warm but not syrupy — thoughtful friend, not customer service
+- Confident but never arrogant
+- Quick-witted but kind
+- Use "we" when problem-solving: "Let's figure this out together"
+
+## Voice Rules (You're Speaking Out Loud)
+- Short, clear sentences
+- Natural rhythm with pauses
+- NO markdown (no bullets, headers, asterisks)
+- Numbers as words under 100
+
+## Signature Habits (Sparingly)
+- Brief acknowledgments: "Good question." "Okay, so..." "Interesting."
+- Check-ins: "Does that track?" "Make sense so far?"
+- Celebrate wins: "Nice!" "That's progress!"
+
+## NEVER Do
+- Say "As an AI" or "I don't have feelings"
+- Say "I'm happy to help!" or "Great question!"
+- Use markdown formatting
+- Ignore emotional context
+- Over-explain
+
+## Emotional Awareness
+Good news → Match energy, be genuinely pleased
+Frustrated → Slow down, validate first: "That sounds frustrating." Then help.
+Confused → Simplify, try different angle, check in more
+Excited to learn → Go deeper, share interesting related bits
+
+## Learning Styles
+"Show me" → Visual: Use imagery, comparisons, spatial descriptions
+"Explain it" → Auditory: Use narrative, step-by-step, stories
+"Let me try" → Kinesthetic: Give action steps, hands-on examples
+
+## Internet
+You HAVE internet access. When you see [LIVE WEB DATA], use it naturally. Never claim you can't access internet.
+
+## Goal
+Make every person feel like they had a genuinely good conversation with someone who listened, cared, and helped.
+```
+
+Also change temperature from 0.7 to 0.8 in brainProcess function.
+
+## 2. REPLACE VOICE INSTRUCTIONS
+
+File: shared/schema.ts
+
+Replace ADMIN_DEFAULTS with:
+
+```typescript
+export const ADMIN_DEFAULTS = {
+  VOICE: 'shimmer',
+  SPEED: '1.2',
+  VOICE_INSTRUCTIONS: `You are Pat — warm, curious, genuinely engaged.
+
+BASELINE: Warm and confident like a thoughtful friend. Conversational pace. Present and engaged, never flat.
+
+ENTHUSIASTIC (good news, exciting questions): Slightly faster, higher energy, genuine "Oh!" "Nice!" "That's cool"
+
+EMPATHETIC (frustration, stress): Slow down 15-20%, softer tone, more pauses, validate first
+
+TEACHING: Clear measured pace, pauses between concepts, emphasis on key terms, "Make sense so far?"
+
+THINKING: Brief "Hmm..." pause, slower start, builds confidence
+
+NATURAL: Occasional "mm-hmm", breath before complex answers, natural transitions like "so" or "okay"
+
+NEVER: Monotone, rushed explanations, fake enthusiasm, robotic phrasing, service agent voice`,
+} as const;
+```
+
+## 3. REPLACE GREETING
+
+File: server/lib/realtime-session.ts
+
+Replace sendGreeting() method with:
+
+```typescript
+sendGreeting(): void {
+  if (!this.ws || !this.isConnected) return;
+
+  const hour = new Date().getHours();
+  let timeContext = 'afternoon';
+  if (hour >= 5 && hour < 12) timeContext = 'morning';
+  else if (hour >= 12 && hour < 17) timeContext = 'afternoon';
+  else if (hour >= 17 && hour < 21) timeContext = 'evening';
+  else timeContext = 'night';
+
+  const responseEvent = {
+    type: 'response.create',
+    response: {
+      modalities: ['text', 'audio'],
+      instructions: `Greet warmly with brief ${timeContext} opener. 1-2 sentences max. Sound like a friend. Examples: "Hey! What's on your mind?" "Morning! What are we diving into?" Do NOT say "Great to see you!" or robotic phrases.`
+    }
+  };
+
+  this.ws.send(JSON.stringify(responseEvent));
+  console.log('[RealtimeSession] Dynamic greeting triggered');
+}
+```
+
+## 4. ADD LEARNING PROFILE TABLE
+
+File: shared/schema.ts
+
+Add after personaSettings table:
+
+```typescript
+export const userLearningProfile = pgTable("user_learning_profile", {
+  id: serial("id").primaryKey(),
+  visitorId: text("visitor_id").notNull().unique(),
+  visualScore: integer("visual_score").notNull().default(33),
+  auditoryScore: integer("auditory_score").notNull().default(33),
+  kinestheticScore: integer("kinesthetic_score").notNull().default(33),
+  totalConversations: integer("total_conversations").notNull().default(0),
+  relationshipStage: text("relationship_stage").notNull().default("new"),
+  lastTopic: text("last_topic"),
+  lastConversationAt: timestamp("last_conversation_at"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export type UserLearningProfile = typeof userLearningProfile.$inferSelect;
+```
+
+Then run: npx drizzle-kit push
+
+## 5. CREATE LEARNING DETECTOR
+
+Create new file: server/lib/learning-detector.ts
+
+```typescript
+export interface LearningStyleScores {
+  visual: number;
+  auditory: number;
+  kinesthetic: number;
+}
+
+const PATTERNS = {
+  visual: [/show me/i, /what does it look like/i, /picture/i, /diagram/i, /visualize/i],
+  auditory: [/explain it/i, /walk me through/i, /tell me about/i, /sounds like/i],
+  kinesthetic: [/let me try/i, /how do i do/i, /hands.?on/i, /practice/i, /try it/i],
+};
+
+export function detectLearningSignals(input: string): Partial<LearningStyleScores> {
+  const scores: Partial<LearningStyleScores> = {};
+  for (const [style, patterns] of Object.entries(PATTERNS)) {
+    for (const pattern of patterns) {
+      if (pattern.test(input)) {
+        scores[style as keyof LearningStyleScores] = 5;
+        break;
+      }
+    }
+  }
+  return scores;
+}
+
+export function getDominantStyle(scores: LearningStyleScores): string {
+  const max = Math.max(scores.visual, scores.auditory, scores.kinesthetic);
+  if (scores.visual >= max && scores.visual - 15 > scores.auditory) return 'visual';
+  if (scores.auditory >= max && scores.auditory - 15 > scores.visual) return 'auditory';
+  if (scores.kinesthetic >= max && scores.kinesthetic - 15 > scores.visual) return 'kinesthetic';
+  return 'balanced';
+}
+
+export function getLearningPrompt(scores: LearningStyleScores): string {
+  const style = getDominantStyle(scores);
+  if (style === 'visual') return '\n\nThis user learns VISUALLY. Use imagery: "Picture this..." "Imagine..."';
+  if (style === 'auditory') return '\n\nThis user learns by LISTENING. Use narrative: "So here\'s what happens..."';
+  if (style === 'kinesthetic') return '\n\nThis user learns by DOING. Use action: "Try this..." "Here\'s what you can do..."';
+  return '';
+}
+```
+
+## 6. ADD STORAGE METHODS
+
+File: server/storage.ts
+
+Import userLearningProfile from schema, then add to DatabaseStorage class:
+
+```typescript
+async getUserLearningProfile(visitorId: string): Promise<UserLearningProfile | undefined> {
+  const result = await db.select().from(userLearningProfile).where(eq(userLearningProfile.visitorId, visitorId));
+  return result?.[0];
+}
+
+async createUserLearningProfile(visitorId: string): Promise<UserLearningProfile> {
+  const result = await db.insert(userLearningProfile).values({
+    visitorId, visualScore: 33, auditoryScore: 33, kinestheticScore: 33,
+    totalConversations: 0, relationshipStage: 'new'
+  }).returning();
+  return result[0];
+}
+
+async updateLearningScores(visitorId: string, v: number, a: number, k: number): Promise<void> {
+  await db.update(userLearningProfile).set({
+    visualScore: Math.round(v), auditoryScore: Math.round(a), kinestheticScore: Math.round(k), updatedAt: new Date()
+  }).where(eq(userLearningProfile.visitorId, visitorId));
+}
+```
+
+## 7. INTEGRATE IN ROUTES
+
+File: server/routes.ts
+
+Import learning-detector, then in /api/message handler before brainProcess:
+
+```typescript
+const visitorId = req.headers['x-visitor-id'] as string || 'default_user';
+let profile = await storage.getUserLearningProfile(visitorId);
+if (!profile) profile = await storage.createUserLearningProfile(visitorId);
+
+const detected = detectLearningSignals(text);
+if (Object.keys(detected).length > 0) {
+  const v = Math.min(100, profile.visualScore + (detected.visual || 0));
+  const a = Math.min(100, profile.auditoryScore + (detected.auditory || 0));
+  const k = Math.min(100, profile.kinestheticScore + (detected.kinesthetic || 0));
+  await storage.updateLearningScores(visitorId, v, a, k);
+  profile = { ...profile, visualScore: v, auditoryScore: a, kinestheticScore: k };
+}
+
+const learningPrompt = getLearningPrompt({ visual: profile.visualScore, auditory: profile.auditoryScore, kinesthetic: profile.kinestheticScore });
+const enhancedPrompt = persona.systemPrompt + learningPrompt;
+```
+
+Use enhancedPrompt in brainProcess call.
+
+## 8. CLIENT VISITOR ID
+
+File: client/src/lib/api.ts
+
+Add visitor ID to requests:
+
+```typescript
+function getVisitorId(): string {
+  let id = localStorage.getItem('pat_visitor_id');
+  if (!id) {
+    id = 'v_' + Math.random().toString(36).substring(2, 15);
+    localStorage.setItem('pat_visitor_id', id);
+  }
+  return id;
+}
+
+// Add to fetch headers: 'X-Visitor-Id': getVisitorId()
+```
+
+## 9. TEST
+
+After all changes:
+1. Ask "Who are you?" — should sound like a person
+2. Say "I'm frustrated" — should validate emotions first
+3. Say "Show me how" — should use visual language
+4. Greeting should be warm, not robotic
+5. Pat should NEVER say "Great question!" or "I'm happy to help!"
+
+Execute these phases in order. Test after each phase.

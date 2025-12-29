@@ -10,10 +10,13 @@ import {
   type InsertMessage,
   type PersonaSettings,
   type InsertPersonaSettings,
+  type UserLearningProfile,
+  type InsertUserLearningProfile,
   users,
   conversations,
   messages,
-  personaSettings
+  personaSettings,
+  userLearningProfile
 } from "@shared/schema";
 
 const sql = neon(process.env.DATABASE_URL!);
@@ -38,6 +41,12 @@ export interface IStorage {
   getPersonaByUser(userId: string): Promise<PersonaSettings | undefined>;
   createPersona(persona: InsertPersonaSettings): Promise<PersonaSettings>;
   updatePersona(id: number, persona: Partial<InsertPersonaSettings>): Promise<PersonaSettings | undefined>;
+
+  // Learning Profile methods
+  getUserLearningProfile(visitorId: string): Promise<UserLearningProfile | undefined>;
+  createUserLearningProfile(profile: InsertUserLearningProfile): Promise<UserLearningProfile>;
+  updateUserLearningScores(visitorId: string, scores: { visual: number; auditory: number; kinesthetic: number }): Promise<void>;
+  updateUserRelationship(visitorId: string, topic?: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -152,6 +161,54 @@ export class DatabaseStorage implements IStorage {
       console.error("Error in updatePersona:", error);
       return undefined;
     }
+  }
+
+  // Learning Profile methods
+  async getUserLearningProfile(visitorId: string): Promise<UserLearningProfile | undefined> {
+    try {
+      const result = await db.select().from(userLearningProfile).where(eq(userLearningProfile.visitorId, visitorId));
+      return (result && result.length > 0) ? result[0] : undefined;
+    } catch (error) {
+      console.error("Error in getUserLearningProfile:", error);
+      return undefined;
+    }
+  }
+
+  async createUserLearningProfile(profile: InsertUserLearningProfile): Promise<UserLearningProfile> {
+    const result = await db.insert(userLearningProfile).values(profile).returning();
+    if (!result || result.length === 0) {
+      const fetched = await db.select().from(userLearningProfile).where(eq(userLearningProfile.visitorId, profile.visitorId));
+      if (fetched && fetched.length > 0) return fetched[0];
+      throw new Error("Failed to create learning profile");
+    }
+    return result[0];
+  }
+
+  async updateUserLearningScores(visitorId: string, scores: { visual: number; auditory: number; kinesthetic: number }): Promise<void> {
+    await db.update(userLearningProfile)
+      .set({
+        visualScore: Math.round(scores.visual),
+        auditoryScore: Math.round(scores.auditory),
+        kinestheticScore: Math.round(scores.kinesthetic),
+        updatedAt: new Date(),
+      })
+      .where(eq(userLearningProfile.visitorId, visitorId));
+  }
+
+  async updateUserRelationship(visitorId: string, topic?: string): Promise<void> {
+    const profile = await this.getUserLearningProfile(visitorId);
+    const newCount = (profile?.totalConversations || 0) + 1;
+    const stage = newCount < 3 ? 'new' : newCount < 10 ? 'familiar' : 'regular';
+    
+    await db.update(userLearningProfile)
+      .set({
+        totalConversations: newCount,
+        relationshipStage: stage,
+        lastTopic: topic || profile?.lastTopic,
+        lastConversationAt: new Date(),
+        updatedAt: new Date(),
+      })
+      .where(eq(userLearningProfile.visitorId, visitorId));
   }
 }
 
