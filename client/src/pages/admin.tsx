@@ -6,7 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Slider } from '@/components/ui/slider';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ArrowLeft, Save, Volume2, Globe } from 'lucide-react';
+import { ArrowLeft, Save, Volume2, Globe, Brain } from 'lucide-react';
 import { Link } from 'wouter';
 import { useToast } from '@/hooks/use-toast';
 import { useForm } from 'react-hook-form';
@@ -165,8 +165,13 @@ export default function Admin() {
             
             <Card className="bg-card border-border">
               <CardHeader>
-                <CardTitle className="text-primary">1. Brain (LLM)</CardTitle>
-                <CardDescription>The core System Prompt that defines the persona and rules.</CardDescription>
+                <CardTitle className="text-primary flex items-center gap-2">
+                  <Brain className="w-5 h-5" />
+                  Brain (Personality & Intelligence)
+                </CardTitle>
+                <CardDescription>
+                  The core system prompt that defines who Pat is — her personality, knowledge depth, and conversation style. This is the most important setting.
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
@@ -175,14 +180,19 @@ export default function Admin() {
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="systemPrompt">System Prompt</Label>
+                  <div className="flex justify-between items-center">
+                    <Label htmlFor="systemPrompt">System Prompt</Label>
+                    <span className="text-xs text-muted-foreground">
+                      {watch('systemPrompt')?.length || 0} characters
+                    </span>
+                  </div>
                   <Textarea 
                     id="systemPrompt" 
                     {...register("systemPrompt")} 
                     className="min-h-[400px] bg-black/20 border-white/10 font-mono text-xs leading-relaxed"
+                    placeholder="Define Pat's personality, knowledge, and conversation style..."
                     data-testid="input-system-prompt"
                   />
-                  <p className="text-xs text-muted-foreground">This is the exact prompt text sent to the LLM (GPT-4o).</p>
                 </div>
               </CardContent>
             </Card>
@@ -239,15 +249,19 @@ export default function Admin() {
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="voiceInstructions">Voice Instructions</Label>
+                  <div className="flex justify-between items-center">
+                    <Label htmlFor="voiceInstructions">Voice Instructions</Label>
+                    <span className="text-xs text-muted-foreground">
+                      {watch('voiceInstructions')?.length || 0} characters
+                    </span>
+                  </div>
                   <Textarea 
                     id="voiceInstructions" 
                     {...register("voiceInstructions")} 
-                    className="min-h-[100px] bg-black/20 border-white/10 text-xs"
-                    placeholder="E.g., Speak with a calm, warm tone. Use natural pacing..."
+                    className="min-h-[200px] bg-black/20 border-white/10 text-sm"
+                    placeholder="How should Pat's voice sound? Tone, emotion, pacing..."
                     data-testid="input-voice-instructions"
                   />
-                  <p className="text-xs text-muted-foreground">Instructions for how the voice should sound (tone, emotion, style).</p>
                 </div>
 
                 <Button 
@@ -275,15 +289,35 @@ export default function Admin() {
               </CardContent>
             </Card>
             
-            <Card className="bg-card border-border/50">
-               <CardHeader>
-                 <CardTitle className="text-sm uppercase tracking-widest text-muted-foreground">Pipeline Info</CardTitle>
-               </CardHeader>
-               <CardContent className="text-xs text-muted-foreground space-y-3">
-                 <p><strong>Brain:</strong> Generates raw text using OpenAI GPT-4o based on the System Prompt.</p>
-                 <p><strong>Director:</strong> Adds prosody tags (tone, pace, pauses) to structure the text.</p>
-                 <p><strong>Actor:</strong> Uses OpenAI gpt-4o-mini-tts to convert text to speech with the selected voice.</p>
-               </CardContent>
+            <Card className="bg-card/50 border-border/50">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm uppercase tracking-widest text-muted-foreground">
+                  How It Works
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-xs text-muted-foreground space-y-3">
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold shrink-0">1</div>
+                  <div>
+                    <strong className="text-foreground">Brain</strong>
+                    <p>GPT-4o generates responses using the personality prompt</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold shrink-0">2</div>
+                  <div>
+                    <strong className="text-foreground">Director</strong>
+                    <p>Adds prosody structure (tone, pace, pauses) to the text</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold shrink-0">3</div>
+                  <div>
+                    <strong className="text-foreground">Actor</strong>
+                    <p>OpenAI TTS speaks with the voice instructions</p>
+                  </div>
+                </div>
+              </CardContent>
             </Card>
           </div>
 
