@@ -4,6 +4,16 @@
 
 Pat is a real-time AI voice assistant designed to deliver human-like conversational experiences. The application combines OpenAI's Realtime API for full-duplex voice interaction with Gemini-powered web search capabilities. The system emphasizes natural speech patterns, emotional intelligence, and contextual awareness to create an engaging and empathetic voice persona.
 
+## Recent Changes (Dec 2024)
+
+- **Personality Upgrade**: Pat now has a distinct personality - "a brilliant, curious friend" rather than a generic assistant
+- **Learning Style Detection**: VAK (Visual/Auditory/Kinesthetic) detection from user language patterns
+- **Dynamic Greetings**: Time-aware greetings (morning/afternoon/evening/night) that sound natural
+- **Visitor Tracking**: Persistent profiles via localStorage visitor ID for learning preferences
+- **Temperature**: Increased from 0.7 to 0.8 for more natural variation
+- **Voice Speed**: Changed from 1.3x to 1.2x for better natural delivery
+- **Emotional Modulation**: Detailed voice instructions for enthusiastic/empathetic/teaching modes
+
 The architecture follows a multi-stage processing pipeline: Brain (LLM reasoning) → Director (prosody planning) → Actor (SSML generation) for text-based responses, while also supporting real-time voice streaming for low-latency conversational interactions.
 
 ## User Preferences
@@ -105,6 +115,11 @@ Preferred communication style: Simple, everyday language.
    - System prompt overrides
    - Voice selection and speed preferences
    - Custom prosody instructions
+   
+5. **user_learning_profile** - VAK learning style tracking per visitor
+   - Visual/Auditory/Kinesthetic scores (0-100)
+   - Communication preferences (prefers examples, step-by-step, brevity)
+   - Relationship tracking (new/familiar/regular) with conversation counts
 
 **Migration Strategy:**
 - Drizzle Kit for schema migrations
